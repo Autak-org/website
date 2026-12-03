@@ -62,7 +62,7 @@ export const fr: Dictionary = {
     "memberHint": "Remplissez le formulaire d'adhésion",
     "meeting": "Rejoignez la réunion en ligne",
     "meetingHint": "Les lundis à 17h00 et jeudis à 18h00",
-    "positions": "Postes ouverts",
+    "positions": "Postes ouverts (non rémunérés)",
     "positionsHint": "Thèses et stages",
     "donate": "Faire un don",
     "donateHint": "100 % va à l'accessibilité"
@@ -241,7 +241,7 @@ export const fr: Dictionary = {
       "eyebrow": "Postes de thèse et de stage",
       "title": "Utilisez votre talent et acquérez une nouvelle expérience",
       "intro": "Notre équipe est en constante évolution et dépend de personnes comme vous. Apportez votre expérience et contribuez à l’indépendance des personnes qui utilisent ce que nous construisons.",
-      "openTitle": "Postes ouverts",
+      "openTitle": "Postes ouverts (non rémunérés)",
       "openIntro": "Chaque poste peut être un stage, une thèse, ou simplement un travail au sein de l'association.",
       "kinds": {
         "thesis": "Thèse",

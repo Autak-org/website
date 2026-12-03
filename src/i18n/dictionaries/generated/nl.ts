@@ -62,7 +62,7 @@ export const nl: Dictionary = {
     "memberHint": "Vul het lidmaatschapsformulier in",
     "meeting": "Neem deel aan de online bijeenkomst",
     "meetingHint": "Maandag om 17.00 uur en donderdag om 18.00 uur",
-    "positions": "Openstaande posities",
+    "positions": "Openstaande posities (onbetaald)",
     "positionsHint": "Scripties en stages",
     "donate": "Doneer",
     "donateHint": "100% gaat naar toegankelijkheid"
@@ -241,7 +241,7 @@ export const nl: Dictionary = {
       "eyebrow": "Scriptie- en stageplaatsen",
       "title": "Gebruik je talent en doe nieuwe ervaring op",
       "intro": "Ons team verandert voortdurend en is afhankelijk van mensen zoals jij. Breng jouw ervaring in en draag bij aan de onafhankelijkheid van de mensen die gebruiken wat wij bouwen.",
-      "openTitle": "Openstaande posities",
+      "openTitle": "Openstaande posities (onbetaald)",
       "openIntro": "Elke functie kan een stage, een scriptie of gewoon werk bij de vereniging zijn.",
       "kinds": {
         "thesis": "Stelling",

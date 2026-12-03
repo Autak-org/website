@@ -62,7 +62,7 @@ export const tr: Dictionary = {
     "memberHint": "Üyelik formunu doldurun",
     "meeting": "Çevrimiçi toplantıya katılın",
     "meetingHint": "Pazartesi 17:00 ve Perşembe 18:00",
-    "positions": "Açık pozisyonlar",
+    "positions": "Açık pozisyonlar (ücretlendirmesi yok)",
     "positionsHint": "Tezler ve stajlar",
     "donate": "Bağış yapmak",
     "donateHint": "%100 erişilebilirliğe gidiyor"
@@ -242,7 +242,7 @@ export const tr: Dictionary = {
       "eyebrow": "Tez ve staj pozisyonları",
       "title": "Yeteneğinizi kullanın ve yeni deneyimler kazanın",
       "intro": "Ekibimiz sürekli değişiyor ve sizin gibi insanlara güveniyor. Deneyiminizi getirin ve ürettiklerimizi kullanan insanların bağımsızlığına katkıda bulunun.",
-      "openTitle": "Açık pozisyonlar",
+      "openTitle": "Açık pozisyonlar (ücretlendirmesi yok)",
       "openIntro": "Her pozisyon staj, tez veya sadece dernekte çalışmak olabilir.",
       "kinds": {
         "thesis": "Tez",
