@@ -65,7 +65,7 @@ export const en: Dictionary = {
     memberHint: "Fill in the membership form",
     meeting: "Join the online meeting",
     meetingHint: "Mondays at 17:00 and Thursdays at 18:00",
-    positions: "Open positions",
+    positions: "Open positions (unpaid)",
     positionsHint: "Theses and internships",
     donate: "Donate",
     donateHint: "100% goes to accessibility",
@@ -276,7 +276,7 @@ export const en: Dictionary = {
       title: "Use your talent and gain new experience",
       intro:
         "Our team is constantly changing and depends on people like you. Bring in your experience and contribute to the independence of the people who use what we build.",
-      openTitle: "Open positions",
+      openTitle: "Open positions (unpaid)",
       openIntro:
         "Every position can be an internship, a thesis, or simply work in the association.",
       kinds: {
