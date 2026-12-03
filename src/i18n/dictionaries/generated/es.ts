@@ -62,7 +62,7 @@ export const es: Dictionary = {
     "memberHint": "Complete el formulario de membresía",
     "meeting": "Únase a la reunión en línea",
     "meetingHint": "Lunes a las 17:00 y jueves a las 18:00",
-    "positions": "Posiciones abiertas",
+    "positions": "Posiciones abiertas (sin remuneración)",
     "positionsHint": "Tesis y prácticas",
     "donate": "Donar",
     "donateHint": "100% va a la accesibilidad"
@@ -241,7 +241,7 @@ export const es: Dictionary = {
       "eyebrow": "Puestos de tesis y prácticas",
       "title": "Usa tu talento y gana nueva experiencia.",
       "intro": "Nuestro equipo cambia constantemente y depende de personas como tú. Aporta tu experiencia y contribuye a la independencia de las personas que utilizan lo que construimos.",
-      "openTitle": "Posiciones abiertas",
+      "openTitle": "Posiciones abiertas (sin remuneración)",
       "openIntro": "Cada puesto puede ser una pasantía, una tesis o simplemente trabajar en la asociación.",
       "kinds": {
         "thesis": "Tesis",

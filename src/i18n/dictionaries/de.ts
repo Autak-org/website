@@ -62,7 +62,7 @@ export const de = {
     memberHint: "Aufnahmeformular ausfüllen",
     meeting: "Zum Onlinetreffen",
     meetingHint: "Montags um 17 Uhr und donnerstags um 18:15 Uhr",
-    positions: "Offene Positionen",
+    positions: "Offene Positionen (unbezahlt)",
     positionsHint: "Abschlussarbeiten und Praktika",
     donate: "Spenden",
     donateHint: "100% gehen in Barrierefreiheit",
@@ -273,7 +273,7 @@ export const de = {
       title: "Setze dein Talent ein und sammle neue Erfahrung",
       intro:
         "Unser Team ist ständig in Veränderung und auf Leute wie dich angewiesen. Bring deine Erfahrung ein und trage zur Selbstbestimmung unserer Nutzerinnen und Nutzer bei.",
-      openTitle: "Offene Positionen",
+      openTitle: "Offene Positionen (unbezahlt)",
       openIntro:
         "Jede Position lässt sich als Praktikum, als Abschlussarbeit oder einfach als Mitarbeit im Verein umsetzen.",
       kinds: {
