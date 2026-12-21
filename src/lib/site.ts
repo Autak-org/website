@@ -19,6 +19,13 @@ export const site = {
   },
   paypal: "https://paypal.me/autak",
   joinForm: "https://forms.gle/W2Wzw4yiE8Cyx5q36",
+  /**
+   * Where the application form posts to. Not set up yet: the association has
+   * no mail backend. Connect a sending service (for example Brevo, via an API
+   * route that keeps the key on the server) and put its URL here; until then
+   * the form validates and shows a note to apply by email instead.
+   */
+  applicationEndpoint: null as string | null,
   meeting: "https://meet.google.com/wmi-dshc-wqi",
   shop: "https://autak.org/home/shop",
   social: {

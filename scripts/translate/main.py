@@ -34,7 +34,7 @@ from parse.editorial import (
     serialize,
     upsert_translations,
 )
-from utils.locales import assert_source_locale, get_target_locales
+from utils.locales import GOOGLE_CODES, assert_source_locale, get_target_locales
 from utils.paths import list_editorial_files
 
 
@@ -118,7 +118,7 @@ def translate_file(
 
     translator.auto_translate(
         dataset,
-        target_locales=locale_set,
+        target_locales=[GOOGLE_CODES.get(locale, locale) for locale in locale_set],
         source_locale=source,
     )
 
@@ -126,7 +126,9 @@ def translate_file(
     for index, (source_key, _text, table, locales_needed) in enumerate(entries):
         translations: dict[str, str] = {}
         for locale in locales_needed:
-            translated = dataset.get_value("editorial", f"block_{index}", locale)
+            translated = dataset.get_value(
+                "editorial", f"block_{index}", GOOGLE_CODES.get(locale, locale)
+            )
             translated = html.unescape(translated or "")
             translations[locale] = restore_glossary(translated, table)
         updated = upsert_translations(updated, source_key, translations)

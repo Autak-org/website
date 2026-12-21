@@ -62,6 +62,14 @@ function loadMembers(): MemberGroup[] {
 
 export const memberGroups: readonly MemberGroup[] = loadMembers();
 
+export function memberBySlug(slug: string): Member | undefined {
+  for (const group of memberGroups) {
+    const member = group.members.find((item) => item.slug === slug);
+    if (member) return member;
+  }
+  return undefined;
+}
+
 export const memberCount = memberGroups.reduce(
   (total, group) => total + group.members.length,
   0,

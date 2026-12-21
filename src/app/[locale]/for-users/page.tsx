@@ -41,7 +41,7 @@ export default async function UsersPage({ params }: LocaleParams) {
         title={copy.title}
         intro={copy.intro}
         image="/images/media/user-portrait.jpg"
-        imageAlt={copy.title}
+        imageAlt=""
         breadcrumbs={[
           { label: nav.home, href: routes.home(locale) },
           { label: dictionary.audiences.users.name },

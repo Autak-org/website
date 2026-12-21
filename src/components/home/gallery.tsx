@@ -1,79 +1,27 @@
 import { Container, SectionHeader } from "@/components/ui/section";
-import {
-  ContinuousCarousel,
-} from "@/components/ui/continuous-carousel";
+import { ContinuousCarousel } from "@/components/ui/continuous-carousel";
 import type { Slide } from "@/components/ui/carousel";
 import { Reveal } from "@/components/ui/reveal";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/de";
-import { t } from "@/i18n/localized";
-import type { Localized } from "@/i18n/localized";
 
-const slides: readonly { src: string; alt: Localized<string> }[] = [
-  {
-    src: "/images/team-group.jpg",
-    alt: {
-      de: "Das Autak-Team versammelt sich vor dem Aachener Dom.",
-      en: "The Autak team gathered in front of Aachen Cathedral.",
-    },
-  },
-  {
-    src: "/images/media/wheelchair-event.jpg",
-    alt: {
-      de: "Rollstuhlfahrende bei einem Autak-Event im Freien.",
-      en: "Wheelchair users at an outdoor Autak event.",
-    },
-  },
-  {
-    src: "/images/team-workshop.jpg",
-    alt: {
-      de: "Arbeit am Prototyp in der Werkstatt.",
-      en: "Working on the prototype in the workshop.",
-    },
-  },
-  {
-    src: "/images/media/event-lasertag.jpg",
-    alt: {
-      de: "Rollstuhl-Lasertag in einer abgedunkelten Halle.",
-      en: "Wheelchair laser tag in a darkened arena.",
-    },
-  },
-  {
-    src: "/images/media/booth-indoor.jpg",
-    alt: {
-      de: "Messestand mit dem Rollstuhl-Prototyp.",
-      en: "Trade fair booth with the wheelchair prototype.",
-    },
-  },
-  {
-    src: "/images/media/demo-street.jpg",
-    alt: {
-      de: "Autak-Stand in der Aachener Innenstadt.",
-      en: "Autak stand in Aachen city centre.",
-    },
-  },
-  {
-    src: "/images/media/group-outdoor.jpg",
-    alt: {
-      de: "Gruppenbild des Teams im Freien.",
-      en: "Group photo of the team outdoors.",
-    },
-  },
-];
+// The descriptions are in the dictionaries under `gallery.photos`.
+const slides = [
+  { src: "/images/team-group.jpg", photo: "teamCathedral" },
+  { src: "/images/media/wheelchair-event.jpg", photo: "outdoorEvent" },
+  { src: "/images/team-workshop.jpg", photo: "workshop" },
+  { src: "/images/media/event-lasertag.jpg", photo: "lasertag" },
+  { src: "/images/media/booth-indoor.jpg", photo: "booth" },
+  { src: "/images/media/demo-street.jpg", photo: "cityStand" },
+  { src: "/images/media/group-outdoor.jpg", photo: "teamOutdoors" },
+] as const;
 
-export function Gallery({
-  locale,
-  dictionary,
-}: {
-  locale: Locale;
-  dictionary: Dictionary;
-}) {
+export function Gallery({ dictionary }: { dictionary: Dictionary }) {
   const { gallery, a11y } = dictionary;
 
   const items: Slide[] = slides.map((slide) => ({
     src: slide.src,
-    alt: t(slide.alt, locale),
-    caption: t(slide.alt, locale),
+    alt: gallery.photos[slide.photo],
+    caption: gallery.photos[slide.photo],
   }));
 
   return (
@@ -86,7 +34,7 @@ export function Gallery({
         />
       </Container>
 
-      <Reveal className="mt-14 min-w-0">
+      <Reveal className="mt-12 min-w-0">
         <ContinuousCarousel
           slides={items}
           labels={{
@@ -94,6 +42,8 @@ export function Gallery({
             previous: a11y.previousSlide,
             next: a11y.nextSlide,
             slide: a11y.slide,
+            pause: a11y.pauseGallery,
+            play: a11y.playGallery,
           }}
         />
       </Reveal>

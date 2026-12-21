@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Container, Rule, Section } from "@/components/ui/section";
+import { Container, Rule, Section, SectionHeader } from "@/components/ui/section";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { ScrollingStarWheel } from "@/components/ui/scrolling-star-wheel";
-import { ArrowRight } from "@/components/icons";
-import { formatDate } from "@/components/news-card";
+import { formatDate, NewsLinks } from "@/components/news-card";
 import { news } from "@/content/news";
+import { reportages } from "@/content/stories";
+import { StoryCard } from "@/components/story-card";
 import { resolvePage, type LocaleParams } from "@/lib/page";
 import { getDictionary, isLocale, t } from "@/i18n";
 import { routes } from "@/lib/routes";
@@ -34,7 +35,7 @@ export default async function NewsPage({ params }: LocaleParams) {
         title={pages.news.title}
         intro={pages.news.intro}
         image="/images/media/event-crowd.jpg"
-        imageAlt={dictionary.gallery.subtitle}
+        imageAlt=""
         breadcrumbs={[
           { label: nav.home, href: routes.home(locale) },
           { label: nav.news },
@@ -56,7 +57,7 @@ export default async function NewsPage({ params }: LocaleParams) {
                 <p className="mt-6 text-sm leading-relaxed text-ink-500">
                   {pages.news.wheelHint}
                 </p>
-                <p className="mt-8 text-xs font-semibold tracking-[0.16em] text-ink-400 uppercase">
+                <p className="mt-8 text-xs font-semibold tracking-[0.16em] text-ink-500 uppercase">
                   {items.length} · {pages.news.categories.all}
                 </p>
               </div>
@@ -96,17 +97,12 @@ export default async function NewsPage({ params }: LocaleParams) {
                           {t(item.excerpt, locale)}
                         </p>
 
-                        {item.link ? (
-                          <a
-                            href={item.link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700"
-                          >
-                            {t(item.link.label, locale)}
-                            <ArrowRight className="h-4 w-4 -rotate-45" />
-                          </a>
-                        ) : null}
+                        <NewsLinks
+                          item={item}
+                          locale={locale}
+                          dictionary={dictionary}
+                          className="mt-5"
+                        />
                       </div>
 
                       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-ink-200 sm:aspect-[3/4]">
@@ -127,7 +123,24 @@ export default async function NewsPage({ params }: LocaleParams) {
         </Container>
       </div>
 
-      <Section tone="muted" divide>
+      {reportages.length ? (
+        <Section id="reportagen" tone="muted" divide>
+          <SectionHeader
+            eyebrow={pages.news.eyebrow}
+            title={pages.stories.reportagesTitle}
+            intro={pages.stories.reportagesIntro}
+          />
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {reportages.map((story) => (
+              <li key={story.slug}>
+                <StoryCard story={story} locale={locale} dictionary={dictionary} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
+      <Section tone={reportages.length ? "light" : "muted"} divide>
         <div className="flex flex-wrap items-center justify-between gap-6">
           <p className="max-w-xl text-lg leading-relaxed text-ink-600">
             {dictionary.involve.subtitle}

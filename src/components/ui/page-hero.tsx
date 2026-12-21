@@ -44,7 +44,7 @@ export function PageHero({
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/80 to-ink-950/35"
+        className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-ink-950 via-ink-950/80 to-ink-950/35"
       />
 
       <Container
@@ -59,14 +59,14 @@ export function PageHero({
               {breadcrumbs.map((crumb, index) => (
                 <li key={crumb.label} className="flex items-center gap-2">
                   {index > 0 ? (
-                    <span aria-hidden="true" className="text-white/30">
+                    <span aria-hidden="true" className="text-white/60">
                       /
                     </span>
                   ) : null}
                   {crumb.href ? (
                     <Link
                       href={crumb.href}
-                      className="transition-colors hover:text-white"
+                      className="inline-flex min-h-6 items-center transition-colors hover:text-white"
                     >
                       {crumb.label}
                     </Link>

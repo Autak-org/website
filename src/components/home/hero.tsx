@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
+import { BackgroundVideo } from "@/components/ui/background-video";
 import { ArrowRight } from "@/components/icons";
 import { routes } from "@/lib/routes";
 import { site } from "@/lib/site";
@@ -13,7 +14,7 @@ export function Hero({
   locale: Locale;
   dictionary: Dictionary;
 }) {
-  const { hero, audiences } = dictionary;
+  const { hero, audiences, a11y } = dictionary;
 
   const entries = [
     { href: routes.partners(locale), ...audiences.partners },
@@ -23,27 +24,26 @@ export function Hero({
 
   return (
     <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink-950">
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
+      <BackgroundVideo
+        src="/videos/autak_preview.mp4"
         poster="/images/hero-aachen.jpg"
-        className="absolute inset-0 h-full w-full object-cover object-center"
-        aria-hidden="true"
-      >
-        <source src="/videos/autak_preview.mp4" type="video/mp4" />
-      </video>
+        labels={{ play: a11y.playVideo, pause: a11y.pauseVideo }}
+      />
 
-      {/* Layered scrims keep the headline above 7:1 contrast regardless of
-          what sits behind it in the video. */}
+      {/* Layered scrims keep header and headline readable on any video frame,
+          even a white one (WCAG 1.4.3). On phones the text fills the whole
+          height, so the scrim is stronger there. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/75 to-ink-950/30"
+        className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/80 to-ink-950/50 max-sm:via-ink-950/85 max-sm:to-ink-950/70"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-ink-950/90 via-ink-950/35 to-transparent"
+        className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-ink-950/90 via-ink-950/35 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-ink-950/85 via-ink-950/60 to-transparent"
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 pt-28 pb-8 sm:px-6 lg:px-10 lg:pt-36 lg:pb-14">

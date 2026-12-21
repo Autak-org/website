@@ -4,7 +4,16 @@ import "../globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { projects } from "@/content/projects";
-import { getDictionary, isLocale, locales, t, type Locale } from "@/i18n";
+import {
+  getDictionary,
+  htmlLang,
+  isLocale,
+  languageLocales,
+  locales,
+  rtlLocales,
+  t,
+  type Locale,
+} from "@/i18n";
 
 type LayoutParams = { params: Promise<{ locale: string }> };
 
@@ -29,17 +38,20 @@ export async function generateMetadata({
 
   return {
     title: {
-      default: "Autak",
+      // The home page uses the full name and claim, so its title is unique.
+      default: dictionary.meta.title,
       template: "%s — Autak",
     },
     description: dictionary.meta.description,
     alternates: {
-      languages: Object.fromEntries(locales.map((item) => [item, `/${item}`])),
+      languages: Object.fromEntries(
+        languageLocales.map((item) => [htmlLang[item], `/${item}`]),
+      ),
     },
     openGraph: {
       title: dictionary.meta.title,
       description: dictionary.meta.description,
-      locale,
+      locale: htmlLang[locale],
       type: "website",
       images: ["/images/hero-aachen.jpg"],
     },
@@ -56,7 +68,7 @@ export default async function LocaleLayout({
   const dictionary = getDictionary(locale);
 
   return (
-    <html lang={locale}>
+    <html lang={htmlLang[locale]} dir={rtlLocales.has(locale) ? "rtl" : "ltr"}>
       <body className="bg-white text-ink-800">
         <a
           href="#main"

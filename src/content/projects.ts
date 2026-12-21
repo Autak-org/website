@@ -1,6 +1,7 @@
 import type { Localized } from "@/i18n/localized";
 import type { SourceVideo } from "@/lib/videos";
 import { videosByIds } from "@/content/media";
+import { memberBySlug, type Member } from "@/content/members";
 import {
   byOrder,
   csv,
@@ -42,6 +43,8 @@ export type Project = {
   videos?: readonly SourceVideo[];
   /** Set for the two or three projects shown as previews on landing pages. */
   featured?: boolean;
+  /** People working on the project, from `members: slug, slug` in index.md. */
+  members?: readonly Member[];
 };
 
 const pillars: readonly Pillar[] = ["hardware", "software", "awareness"];
@@ -102,6 +105,19 @@ function loadProjects(): Project[] {
 
       if (gallery.length) project.gallery = gallery;
       if (videoIds.length) project.videos = videosByIds(videoIds, file);
+
+      const memberSlugs = csv(data, "members");
+      if (memberSlugs.length) {
+        project.members = memberSlugs.map((memberSlug) => {
+          const member = memberBySlug(memberSlug);
+          if (!member) {
+            throw new Error(
+              `${file}: member "${memberSlug}" has no file in editorial/members.`,
+            );
+          }
+          return member;
+        });
+      }
 
       return {
         project,

@@ -5,6 +5,7 @@ import {
   csv,
   loadMarkdownDir,
   optional,
+  optionalLocalized,
   required,
   localized,
   type MarkdownFile,
@@ -95,13 +96,22 @@ function toVideo({ slug, file, data }: MarkdownFile): SourceVideo {
   const youtube = optional(data, "youtube");
   const videoFile = optional(data, "file");
   if (!youtube && !videoFile) {
-    throw new Error(`${file}: set youtube or file (or both).`);
+    throw new Error(`${file}: set youtube or file.`);
+  }
+
+  const description = optionalLocalized(data, "description", file);
+  if (videoFile && !description) {
+    throw new Error(
+      `${file}: clips under public/videos/ play without sound, so describe ` +
+        "what they show in description_de and description_en.",
+    );
   }
 
   return {
     id: slug,
     poster: required(data, "poster", file),
     title: localized(data, "title", file),
+    description,
     youtube,
     file: videoFile,
     meta: optional(data, "meta"),
@@ -149,15 +159,27 @@ export type Capability = {
   id: string;
   label: Localized<string>;
   value: Localized<string>;
+  /** Optional photo, e.g. of the workshop on the location card. */
+  image?: string;
+  imageAlt?: Localized<string>;
 };
 
 function loadCapabilities(): Capability[] {
   return byOrder(loadMarkdownDir("editorial/capabilities")).map(
-    ({ slug, file, data }) => ({
-      id: slug,
-      label: localized(data, "label", file),
-      value: localized(data, "value", file),
-    }),
+    ({ slug, file, data }) => {
+      const image = optional(data, "image");
+      const imageAlt = optionalLocalized(data, "image_alt", file);
+      if (image && !imageAlt) {
+        throw new Error(`${file}: set image_alt_de and image_alt_en when image is set.`);
+      }
+      return {
+        id: slug,
+        label: localized(data, "label", file),
+        value: localized(data, "value", file),
+        image,
+        imageAlt,
+      };
+    },
   );
 }
 

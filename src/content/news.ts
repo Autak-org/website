@@ -1,5 +1,6 @@
 import type { Localized } from "@/i18n/localized";
-import { loadMarkdownDir, localized, required } from "@/lib/markdown";
+import { projectBySlug } from "@/content/projects";
+import { loadMarkdownDir, localized, optional, required } from "@/lib/markdown";
 
 export type NewsCategory = "prototype" | "event" | "press" | "team" | "product";
 
@@ -14,6 +15,8 @@ export type NewsItem = {
   imageAlt: Localized<string>;
   /** Optional outbound link, for example to a broadcaster's media library. */
   link?: { href: string; label: Localized<string> };
+  /** Slug of the project this news belongs to; the card links there. */
+  project?: string;
 };
 
 const categories: readonly NewsCategory[] = [
@@ -46,6 +49,14 @@ function loadNews(): NewsItem[] {
       image: required(data, "image", file),
       imageAlt: localized(data, "image_alt", file),
     };
+
+    const project = optional(data, "project");
+    if (project) {
+      if (!projectBySlug(project)) {
+        throw new Error(`${file}: project "${project}" has no folder in editorial/projects.`);
+      }
+      item.project = project;
+    }
 
     if (data.link_href) {
       item.link = {

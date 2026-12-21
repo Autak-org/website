@@ -41,7 +41,7 @@ export default async function PartnersPage({ params }: LocaleParams) {
         title={copy.title}
         intro={copy.intro}
         image="/images/media/event-panel.jpg"
-        imageAlt={copy.title}
+        imageAlt=""
         breadcrumbs={[
           { label: nav.home, href: routes.home(locale) },
           { label: dictionary.audiences.partners.name },
@@ -112,21 +112,35 @@ export default async function PartnersPage({ params }: LocaleParams) {
           intro={copy.capabilitiesIntro}
         />
 
-        <dl className="mt-12 grid gap-6 md:grid-cols-2">
+        {/* Each Reveal is a wrapper element, which a <dl> may not contain, so
+            the capabilities are a list of small headed blocks instead. */}
+        <ul className="mt-12 grid gap-6 md:grid-cols-2">
           {capabilities.map((capability, index) => (
-            <Reveal key={capability.id} delay={(index % 2) * 90}>
+            <Reveal key={capability.id} as="li" delay={(index % 2) * 90}>
               <Frame className="h-full">
-                <dt className="text-xs font-semibold tracking-[0.16em] text-brand-600 uppercase">
+                {/* Optional photo, e.g. the workshop on the location card. */}
+                {capability.image ? (
+                  <div className="relative -mx-5 -mt-5 mb-5 aspect-[16/9] overflow-hidden border-b border-ink-200 sm:-mx-8 sm:-mt-8 sm:mb-8">
+                    <Image
+                      src={capability.image}
+                      alt={capability.imageAlt ? t(capability.imageAlt, locale) : ""}
+                      fill
+                      sizes="(min-width: 768px) 45vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : null}
+                <h3 className="text-xs font-semibold tracking-[0.16em] text-brand-600 uppercase">
                   {t(capability.label, locale)}
-                </dt>
+                </h3>
                 <Rule className="mt-4" />
-                <dd className="mt-4 leading-relaxed text-ink-600">
+                <p className="mt-4 leading-relaxed text-ink-600">
                   {t(capability.value, locale)}
-                </dd>
+                </p>
               </Frame>
             </Reveal>
           ))}
-        </dl>
+        </ul>
       </Section>
 
       <Section tone="dark" divide>

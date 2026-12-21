@@ -29,6 +29,7 @@ export function SiteFooter({ locale, dictionary }: Props) {
     { href: routes.positions(locale), label: nav.positionsShort },
     { href: routes.shop(locale), label: nav.shop },
     { href: routes.contact(locale), label: nav.contact },
+    { href: routes.sitemap(locale), label: dictionary.pages.sitemap.title },
   ];
 
   const forYou = [
@@ -72,8 +73,6 @@ export function SiteFooter({ locale, dictionary }: Props) {
                 <li key={label}>
                   <a
                     href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     aria-label={label}
                     className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-ink-300 transition-colors hover:border-brand-500 hover:bg-brand-500 hover:text-white"
                   >
@@ -117,22 +116,22 @@ export function SiteFooter({ locale, dictionary }: Props) {
             <FooterRow Icon={Phone} href={`tel:${site.phoneHref}`}>
               {site.phone}
             </FooterRow>
-            <FooterRow Icon={Pin} href={site.mapsUrl} external>
+            <FooterRow Icon={Pin} href={site.mapsUrl}>
               {site.address.street}
               <br />
               {site.address.city}
             </FooterRow>
-            <FooterRow Icon={Calendar} href={site.meeting} external>
+            <FooterRow Icon={Calendar} href={site.meeting}>
               {footer.newsletterTitle}
               <br />
-              <span className="text-ink-500">{footer.newsletterBody}</span>
+              <span className="text-ink-400">{footer.newsletterBody}</span>
             </FooterRow>
           </FooterColumn>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-ink-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.name}. {footer.rights}
+            © {new Date().getFullYear()} {site.name} {footer.rights}
           </p>
         </div>
       </div>
@@ -179,20 +178,17 @@ function FooterLink({
 function FooterRow({
   Icon,
   href,
-  external = false,
   children,
 }: {
   Icon: (props: { className?: string }) => React.ReactElement;
   href: string;
-  external?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <li>
       <a
         href={href}
-        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="flex gap-3 text-sm leading-relaxed text-ink-400 transition-colors hover:text-white"
+        className="flex min-h-6 gap-3 text-sm leading-relaxed text-ink-400 transition-colors hover:text-white"
       >
         <Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
         <span>{children}</span>

@@ -17,7 +17,7 @@ export function Partners({ dictionary }: { dictionary: Dictionary }) {
 
         {/* One grid, one border: the logos share a single ruled sheet rather
             than floating in separate boxes. */}
-        <Reveal className="mt-14 overflow-hidden rounded-2xl border border-ink-200">
+        <Reveal className="mt-12 overflow-hidden rounded-2xl border border-ink-200">
           <ul className="grid grid-cols-2 divide-x divide-y divide-ink-200 sm:grid-cols-4">
             {partners.map((partner) => (
               <li

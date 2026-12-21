@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 
-const LINK = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)(?:\s+"[^"]*")?\)/g;
+// Web, mailto:, tel: and site-internal links ("/…"). All open in the same
+// tab, so visitors are not taken by surprise (and can always go back).
+const LINK = /\[([^\]]+)\]\(((?:https?:\/\/|mailto:|tel:|\/)[^\s)]*)(?:\s+"[^"]*")?\)/g;
 
 export function RichText({ text }: { text: string }) {
   const parts: ReactNode[] = [];
@@ -13,9 +15,7 @@ export function RichText({ text }: { text: string }) {
       <a
         key={match.index}
         href={match[2]}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="font-medium text-brand-400 underline underline-offset-4 hover:text-brand-300"
+        className="font-medium text-brand-600 underline underline-offset-4 hover:text-brand-700"
       >
         {match[1]}
       </a>,

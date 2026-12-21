@@ -5,8 +5,10 @@ import { Frame } from "@/components/ui/frame";
 import { Reveal } from "@/components/ui/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { PositionCard } from "@/components/position-card";
+import { documentTexts } from "@/content/document-texts";
+import { DocumentText } from "@/components/ui/document-text";
 import { Download } from "@/components/icons";
-import { positions } from "@/content/positions";
+import { positions, thesisProposal } from "@/content/positions";
 import { resolvePage, type LocaleParams } from "@/lib/page";
 import { getDictionary, isLocale } from "@/i18n";
 import { routes } from "@/lib/routes";
@@ -33,7 +35,7 @@ export default async function PositionsPage({ params }: LocaleParams) {
         title={copy.title}
         intro={copy.intro}
         image="/images/media/learning-workshop.jpg"
-        imageAlt={copy.title}
+        imageAlt=""
         breadcrumbs={[
           { label: nav.home, href: routes.home(locale) },
           { label: nav.positions },
@@ -77,12 +79,16 @@ export default async function PositionsPage({ params }: LocaleParams) {
               {copy.proposalBody}
             </p>
             <a
-              href="/downloads/bus_buddy_thesis_proposal.pdf"
+              href={thesisProposal}
               className="mt-7 inline-flex w-fit items-center gap-2 rounded-full border-2 border-ink-200 bg-white px-6 py-3 text-sm font-semibold text-ink-900 transition-colors hover:border-brand-500 hover:text-brand-600"
             >
               <Download className="h-4 w-4" />
-              {copy.proposalCta}
+              {copy.proposalCta} · {documentTexts[thesisProposal].size}
             </a>
+            <DocumentText
+              href={thesisProposal}
+              label={dictionary.a11y.documentText}
+            />
           </Frame>
 
           <Frame className="flex flex-col p-8">

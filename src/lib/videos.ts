@@ -8,24 +8,26 @@ export type VideoItem = {
   file?: string;
   poster: string;
   title: string;
+  /** What the clip shows, as text for people who cannot see it (WCAG 1.2.1). */
+  description?: string;
   meta?: string;
 };
 
 export type VideoLabels = {
   play: string;
-  mute: string;
-  unmute: string;
+  pause: string;
+  watchOnYoutube: string;
 };
 
 export function videoLabels(a11y: {
   playVideo: string;
-  muteVideo: string;
-  unmuteVideo: string;
+  pauseVideo: string;
+  watchOnYoutube: string;
 }): VideoLabels {
   return {
     play: a11y.playVideo,
-    mute: a11y.muteVideo,
-    unmute: a11y.unmuteVideo,
+    pause: a11y.pauseVideo,
+    watchOnYoutube: a11y.watchOnYoutube,
   };
 }
 
@@ -36,6 +38,7 @@ export type SourceVideo = {
   file?: string;
   poster: string;
   title: Localized<string>;
+  description?: Localized<string>;
   meta?: string;
 };
 
@@ -43,5 +46,9 @@ export function localizeVideos(
   videos: readonly SourceVideo[],
   locale: Locale,
 ): VideoItem[] {
-  return videos.map((video) => ({ ...video, title: t(video.title, locale) }));
+  return videos.map((video) => ({
+    ...video,
+    title: t(video.title, locale),
+    description: video.description && t(video.description, locale),
+  }));
 }

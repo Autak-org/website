@@ -10,7 +10,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-brand-500 text-white hover:bg-brand-600 shadow-lg shadow-brand-500/25 hover:shadow-xl hover:shadow-brand-500/30",
+    "bg-brand-600 text-white hover:bg-brand-700 shadow-lg shadow-brand-500/25 hover:shadow-xl hover:shadow-brand-500/30",
   secondary:
     "bg-ink-900 text-white hover:bg-ink-950 shadow-lg shadow-ink-900/15",
   ghost:
@@ -60,8 +60,6 @@ export function ButtonLink({
     return (
       <a
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
         className={classes}
         {...rest}
       >

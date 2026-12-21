@@ -14,8 +14,11 @@ export const de = {
     footerNav: "Fußzeilen-Navigation",
     externalLink: "öffnet in neuem Tab",
     playVideo: "Video abspielen",
-    muteVideo: "Ton ausschalten",
-    unmuteVideo: "Ton einschalten",
+    pauseVideo: "Video anhalten",
+    watchOnYoutube: "Auf YouTube ansehen",
+    documentText: "Inhalt der PDF-Datei als Text lesen",
+    pauseGallery: "Bildlauf anhalten",
+    playGallery: "Bildlauf fortsetzen",
     carousel: "Bildergalerie",
     previousSlide: "Vorheriges Bild",
     nextSlide: "Nächstes Bild",
@@ -24,13 +27,22 @@ export const de = {
     submenu: "Untermenü öffnen",
   },
 
+  plain: {
+    toPlain: "Einfache Sprache",
+    toStandard: "Standard-Sprache",
+    toPlainShort: "Einfach",
+    toStandardShort: "Standard",
+    onlyStandard:
+      "Diesen Text gibt es nur in Standard-Sprache. Er ist rechtlich verbindlich.",
+  },
+
   nav: {
     home: "Start",
     about: "Über uns",
     projects: "Projekte",
     news: "Neuigkeiten",
-    positions: "Abschlussarbeiten & Praktika",
-    positionsShort: "Abschlussarbeit/Praktikum",
+    positions: "Ehrenamt, Praktika & Abschlussarbeiten",
+    positionsShort: "Ehrenamt & Stellen",
     shop: "Kaufen",
     contact: "Kontakt",
     donate: "Spenden",
@@ -62,8 +74,8 @@ export const de = {
     memberHint: "Aufnahmeformular ausfüllen",
     meeting: "Zum Onlinetreffen",
     meetingHint: "Montags um 17 Uhr und donnerstags um 18:15 Uhr",
-    positions: "Offene Positionen (unbezahlt)",
-    positionsHint: "Abschlussarbeiten und Praktika",
+    positions: "Offene Aufgaben (unbezahlt)",
+    positionsHint: "Ehrenamt, Praktika und Abschlussarbeiten",
     donate: "Spenden",
     donateHint: "100% gehen in Barrierefreiheit",
   },
@@ -116,6 +128,8 @@ export const de = {
   },
 
   flagship: {
+    videoDescription:
+      "Kurze Bildfolge: Metallteile, Räder und Kabel in der Werkstatt. Eine Hand bohrt ein Loch. Das Team posiert beim CYBATHLON, einem Wettbewerb für Assistenztechnik. Es folgen die Halle mit den Hindernissen, die Rückenlehne des Rollstuhls mit dem Autak-Logo und pinke T-Shirts mit der Aufschrift „Inclusion by Innovation“. Der Fahrer mit Helm lächelt. Zum Schluss rollt der Rollstuhl auf seinen Sternrädern.",
     eyebrow: "Unser Prototyp",
     title: "Ein Rad, das Treppen zu einer Strecke wie jede andere macht",
     body: [
@@ -136,6 +150,15 @@ export const de = {
     title: "Aus der Werkstatt und von der Straße",
     subtitle:
       "Bilder aus Aachen: Testfahrten, Events und die Menschen, die dahinterstecken.",
+    photos: {
+      teamCathedral: "Das Autak-Team versammelt sich vor dem Aachener Dom.",
+      outdoorEvent: "Rollstuhlfahrende bei einem Autak-Event im Freien.",
+      workshop: "Arbeit am Prototyp in der Werkstatt.",
+      lasertag: "Rollstuhl-Lasertag in einer abgedunkelten Halle.",
+      booth: "Messestand mit dem Rollstuhl-Prototyp.",
+      cityStand: "Autak-Stand in der Aachener Innenstadt.",
+      teamOutdoors: "Gruppenbild des Teams im Freien.",
+    },
   },
 
   press: {
@@ -143,8 +166,8 @@ export const de = {
     title: "Autak bei „Einfach genial“",
     body: "Das MDR-Wissenschaftsmagazin hat unseren Prototyp besucht und gezeigt, wie der Rollstuhl Stufen nimmt.",
     watch: "Beitrag ansehen",
-    privacyNote:
-      "YouTube-Videos werden erst nach dem Klick geladen. Kurzclips aus unserer Werkstatt starten stumm, sobald sie sichtbar sind.",
+    videoNote:
+      "„Auf YouTube ansehen“ führt zu YouTube. Kurzclips aus unserer Werkstatt laufen ohne Ton und starten, sobald sie sichtbar sind.",
     videoTitle: "MDR „Einfach genial“ über den Autak-Rollstuhl",
     citations: "Weitere Berichte",
   },
@@ -207,9 +230,16 @@ export const de = {
     messageLabel: "Nachricht",
     submit: "Nachricht senden",
     hours: "Offene Treffen online und in Person jeden Montag um 17:00 Uhr und jeden Donnerstag um 18:00 Uhr",
+    accessLabel: "Barrierefreier Zugang",
+    access: "Eingang und Toilettentür sind ebenerdig, ohne Stufen.",
   },
 
   pages: {
+    sitemap: {
+      title: "Seitenübersicht",
+      intro: "Alle Seiten dieser Website auf einen Blick.",
+    },
+
     about: {
       eyebrow: "Über uns",
       title: "Ein interdisziplinäres Team aus Aachen",
@@ -250,6 +280,7 @@ export const de = {
       gallery: "Galerie",
       nextProject: "Nächstes Projekt",
       contributeTitle: "Hier kannst du mitarbeiten",
+      participantsTitle: "Wer mitmacht",
     },
 
     news: {
@@ -266,21 +297,48 @@ export const de = {
         product: "Produkt",
       },
       wheelHint: "Das Sternrad dreht sich, während du liest.",
+      toProject: "Zum Projekt",
+    },
+
+    stories: {
+      kinds: {
+        reportage: "Reportage",
+        portrait: "Porträt",
+      },
+      reportagesTitle: "Reportagen",
+      reportagesIntro:
+        "Mit Fotos aus der Werkstatt und von unseren Veranstaltungen.",
+      portraitsTitle: "Porträts",
+      portraitsIntro:
+        "Ehrenamtliche erzählen, wie sie zu Autak gekommen sind und woran sie arbeiten.",
+      readMore: "Weiterlesen",
+      portraitOf: "Im Porträt",
+      backToNews: "Zurück zu den Neuigkeiten",
+      backToMembers: "Zurück zu „Für Mitwirkende“",
     },
 
     positions: {
-      eyebrow: "Abschlussarbeiten & Praktika",
+      eyebrow: "Ehrenamt, Praktika & Abschlussarbeiten",
       title: "Setze dein Talent ein und sammle neue Erfahrung",
       intro:
         "Unser Team ist ständig in Veränderung und auf Leute wie dich angewiesen. Bring deine Erfahrung ein und trage zur Selbstbestimmung unserer Nutzerinnen und Nutzer bei.",
       openTitle: "Offene Positionen (unbezahlt)",
       openIntro:
-        "Jede Position lässt sich als Praktikum, als Abschlussarbeit oder einfach als Mitarbeit im Verein umsetzen.",
+        "Jede Aufgabe lässt sich als Ehrenamt, als Praktikum oder als Abschlussarbeit umsetzen. Im Steckbrief siehst du Zeitaufwand, Vorkenntnisse und Ansprechperson und kannst dich direkt bewerben.",
       kinds: {
         thesis: "Abschlussarbeit",
         internship: "Praktikum",
         both: "Abschlussarbeit oder Praktikum",
+        volunteer: "Ehrenamt",
       },
+      effortLabel: "Zeitaufwand",
+      periodLabel: "Zeitraum",
+      skillsLabel: "Vorkenntnisse",
+      contactLabel: "Ansprechperson",
+      byArrangement: "Nach Absprache",
+      applyCta: "Steckbrief & Bewerbung",
+      backToList: "Alle offenen Aufgaben",
+      profileTitle: "Steckbrief",
       taskLabel: "Worum es geht",
       learnLabel: "Was du lernst",
       fieldLabel: "Fachrichtung",
@@ -291,6 +349,38 @@ export const de = {
       nothingTitle: "Nichts für dich dabei?",
       nothingBody:
         "Komm zu unserem wöchentlichen Treffen und such dir etwas aus. Es gibt für jeden etwas zu tun.",
+    },
+
+    application: {
+      title: "Jetzt bewerben",
+      intro:
+        "Erzähl uns kurz, wer du bist und warum dich die Aufgabe interessiert. Wir melden uns innerhalb von zwei Wochen.",
+      positionLabel: "Aufgabe",
+      nameLabel: "Name",
+      emailLabel: "E-Mail",
+      phoneLabel: "Telefon",
+      motivationLabel: "Warum interessiert dich die Aufgabe?",
+      motivationHint: "Ein paar Sätze reichen.",
+      cvLabel: "Lebenslauf",
+      cvHint: "PDF oder Word, höchstens 5 MB.",
+      privacyHint:
+        "Wir verarbeiten deine Angaben, um deine Bewerbung zu bearbeiten. Mehr dazu steht in unserer",
+      privacyLink: "Datenschutzerklärung",
+      requiredHint: "Felder mit * sind Pflichtfelder.",
+      optional: "freiwillig",
+      submit: "Bewerbung absenden",
+      errorSummary: "Bitte prüfe deine Angaben:",
+      errors: {
+        name: "Bitte gib deinen Namen ein.",
+        email: "Bitte gib deine E-Mail-Adresse ein.",
+        emailFormat: "Bitte gib eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de.",
+        motivation: "Bitte schreib kurz, warum dich die Aufgabe interessiert.",
+        cvType: "Bitte lade den Lebenslauf als PDF- oder Word-Datei hoch.",
+        cvSize: "Die Datei ist größer als 5 MB.",
+      },
+      notConnected:
+        "Hinweis: Der Versand ist noch nicht eingerichtet. Bis dahin bitte per E-Mail an info@autak.org bewerben.",
+      sent: "Deine Angaben sind vollständig. Der Versand ist noch nicht eingerichtet: Bitte schick deine Bewerbung mit Lebenslauf an info@autak.org.",
     },
 
     shop: {
@@ -322,11 +412,14 @@ export const de = {
       privacy: "Datenschutzerklärung",
       statutes: "Satzung",
       contributions: "Beitragsordnung",
+      accessibility: "Erklärung zur Barrierefreiheit",
       intro: {
         imprint: "Angaben gemäß den gesetzlichen Anforderungen an Anbieterkennzeichnung.",
         privacy: "Wie wir mit personenbezogenen Daten umgehen.",
         statutes: "Die Vereinssatzung von Autak e.V.",
         contributions: "Die von der Mitgliederversammlung beschlossene Beitragsordnung.",
+        accessibility:
+          "Wie barrierefrei diese Website ist und wo Sie uns Barrieren melden können.",
       },
       otherDocuments: "Weitere Dokumente",
     },
@@ -387,7 +480,7 @@ export const de = {
         "Löten, Konstruieren, Programmieren, Schreiben und Organisieren sind alles Fähigkeiten, die wir brauchen, aber auch vermitteln können.",
       meetingTitle: "Komm zum offenen Treffen",
       meetingBody:
-        "Offene Treffen vor Ort und online jeden Montag um 17:00 Uhr und jeden Donnerstag um 18:00 Uhr.\n\n Es ist keine vorherige Anmeldung nötig. Du kannst einfach reinschauen und mitmachen!",
+        "Offene Treffen vor Ort und online jeden Montag um 17:00 Uhr und jeden Donnerstag um 18:00 Uhr.\n\nDu kannst einfach reinschauen und mitmachen. Wenn du dich vorher anmeldest, wissen wir Bescheid und nehmen uns Zeit für dich.",
       meetingCta: "Zum Onlinetreffen",
       meetingWhere: "Oder komm vorbei",
       videoTitle: "Events und Workshops",
@@ -397,6 +490,44 @@ export const de = {
       projectsTitle: "Projekte, die Verstärkung suchen",
       projectsIntro:
         "Wenn du nichts findest, komm doch vorbei und starte dein eigenes Projekt.",
+      stepsTitle: "So steigst du ein",
+      stepsIntro: "Vom ersten Treffen bis zur ersten eigenen Aufgabe begleiten wir dich.",
+      steps: [
+        {
+          title: "Zum Teamtreffen anmelden",
+          body: "Melde dich unten für ein Treffen an, online oder bei uns im Clubraum.",
+        },
+        {
+          title: "Kennenlernen",
+          body: "Beim Treffen lernst du das Team und unsere Projekte kennen. Erzähl uns, was dich interessiert.",
+        },
+        {
+          title: "Schnuppern",
+          body: "Du schaust ein paar Wochen in ein Projekt rein, ganz ohne Verpflichtung.",
+        },
+        {
+          title: "Erste Aufgabe mit Pate oder Patin",
+          body: "Du übernimmst eine erste kleine Aufgabe. Ein erfahrenes Mitglied steht dir als Pate oder Patin zur Seite.",
+        },
+      ],
+      signupTitle: "Zum Teamtreffen anmelden",
+      signupIntro:
+        "Das Formular öffnet dein E-Mail-Programm mit einer vorbereiteten Anmeldung an info@autak.org.",
+      signupNameLabel: "Name",
+      signupOptional: "freiwillig",
+      signupDateLabel: "Welches Treffen?",
+      signupDates: {
+        monday: "Montag, 17:00 Uhr",
+        thursday: "Donnerstag, 18:00 Uhr",
+      },
+      signupModeLabel: "Wie nimmst du teil?",
+      signupModes: {
+        online: "Online",
+        onsite: "Vor Ort im Clubraum",
+      },
+      signupNoteLabel: "Was interessiert dich?",
+      signupSubmit: "Anmeldung senden",
+      signupSubject: "Anmeldung zum Teamtreffen",
       ctaTitle: "Bereit einzusteigen?",
       ctaBody:
         "Mitglied werden geht über das Aufnahmeformular. Schau aber auch gerne vorher vorbei und lern uns kennen.",

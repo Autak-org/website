@@ -2,7 +2,14 @@ import { Container } from "@/components/ui/section";
 import { FrameImage } from "@/components/ui/frame";
 import { Reveal } from "@/components/ui/reveal";
 import { ContactForm } from "@/components/contact-form";
-import { ArrowRight, Calendar, Mail, Phone, Pin } from "@/components/icons";
+import {
+  Accessible,
+  ArrowRight,
+  Calendar,
+  Mail,
+  Phone,
+  Pin,
+} from "@/components/icons";
 import { site } from "@/lib/site";
 import type { Dictionary } from "@/i18n/dictionaries/de";
 
@@ -41,7 +48,6 @@ export function Contact({
                 label={contact.addressLabel}
                 value={`${site.address.street}, ${site.address.city}`}
                 href={site.mapsUrl}
-                external
                 hint={contact.directions}
               />
               <ContactRow
@@ -49,8 +55,20 @@ export function Contact({
                 label={contact.hours}
                 value={site.meeting.replace("https://", "")}
                 href={site.meeting}
-                external
               />
+              <li className="flex items-center gap-4 rounded-2xl border border-ink-200 bg-white p-4 sm:gap-5 sm:p-5">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                  <Accessible className="h-5 w-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs font-semibold tracking-[0.12em] text-ink-500 uppercase sm:tracking-[0.16em]">
+                    {contact.accessLabel}
+                  </span>
+                  <span className="mt-1 block font-semibold text-ink-900">
+                    {contact.access}
+                  </span>
+                </span>
+              </li>
             </ul>
 
             {withImage ? (
@@ -78,21 +96,18 @@ function ContactRow({
   label,
   value,
   href,
-  external = false,
   hint,
 }: {
   Icon: (props: { className?: string }) => React.ReactElement;
   label: string;
   value: string;
   href: string;
-  external?: boolean;
   hint?: string;
 }) {
   return (
     <li>
       <a
         href={href}
-        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         className="group flex items-center gap-4 rounded-2xl border border-ink-200 bg-white p-4 transition-colors duration-300 hover:border-brand-500/70 sm:gap-5 sm:p-5"
       >
         <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">

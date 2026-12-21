@@ -28,7 +28,7 @@ export default async function HomePage({
       <Mission dictionary={dictionary} />
       <Pillars locale={locale} dictionary={dictionary} />
       <Flagship locale={locale} dictionary={dictionary} />
-      <Gallery locale={locale} dictionary={dictionary} />
+      <Gallery dictionary={dictionary} />
       <Press locale={locale} dictionary={dictionary} />
       <Projects locale={locale} dictionary={dictionary} />
       <NewsPreview locale={locale} dictionary={dictionary} />

@@ -15,6 +15,7 @@ import { getDictionary, isLocale, locales, t } from "@/i18n";
 import { routes } from "@/lib/routes";
 import { site } from "@/lib/site";
 import { RichText } from "@/components/ui/rich-text";
+import { MemberCard } from "@/components/member-card";
 
 type ProjectParams = { params: Promise<{ locale: string; slug: string }> };
 
@@ -99,8 +100,8 @@ export default async function ProjectPage({ params }: ProjectParams) {
                   {t(project.status, locale)}
                 </dd>
               </div>
-              <Rule />
-              <div>
+              {/* Border instead of <Rule />: an <hr> is not allowed inside <dl>. */}
+              <div className="border-t border-ink-200 pt-6">
                 <dt className="text-xs font-semibold tracking-[0.16em] text-ink-500 uppercase">
                   {project.contributionTitle
                     ? t(project.contributionTitle, locale)
@@ -154,12 +155,28 @@ export default async function ProjectPage({ params }: ProjectParams) {
         </Section>
       ))}
 
+      {project.members?.length ? (
+        <Section divide>
+          <SectionHeader
+            eyebrow={t(project.name, locale)}
+            title={pages.project.participantsTitle}
+          />
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {project.members.map((member) => (
+              <li key={member.slug}>
+                <MemberCard member={member} locale={locale} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
       {project.videos?.length ? (
         <Section divide>
           <SectionHeader
             eyebrow={t(project.name, locale)}
             title={pages.project.videos}
-            intro={dictionary.press.privacyNote}
+            intro={dictionary.press.videoNote}
           />
           <div className="mt-12">
             <VideoGallery

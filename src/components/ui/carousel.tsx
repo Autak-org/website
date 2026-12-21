@@ -111,12 +111,14 @@ export function Carousel({
   return (
     <div
       role="group"
-      aria-roledescription="carousel"
       aria-label={labels.region}
       className="relative min-w-0 max-w-full"
     >
+      {/* Focusable, so keyboard users can scroll it with the arrow keys
+          (WCAG 2.1.1). */}
       <ul
         ref={trackRef}
+        tabIndex={0}
         className="flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {slides.map((slide, position) => (
@@ -154,14 +156,14 @@ export function Carousel({
                 onClick={() => scrollTo(position)}
                 aria-current={position === index}
                 aria-label={`${labels.slide} ${position + 1}`}
-                className="flex h-11 items-center"
+                className="flex h-11 min-w-6 items-center justify-center"
               >
                 <span
                   className={cn(
                     "h-1.5 rounded-full transition-all duration-300",
                     position === index
                       ? "w-10 bg-brand-500"
-                      : "w-4 bg-ink-300",
+                      : "w-4 bg-ink-500",
                   )}
                 />
               </button>

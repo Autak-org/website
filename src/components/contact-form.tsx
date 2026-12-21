@@ -30,10 +30,13 @@ export function ContactForm({ dictionary }: { dictionary: Dictionary }) {
         window.location.href = href;
       }}
     >
-      <h3 className="text-xl font-bold text-ink-900">{contact.formTitle}</h3>
+      <h2 className="text-xl font-bold text-ink-900">{contact.formTitle}</h2>
       <Rule className="mt-5" />
       <p className="mt-5 text-sm leading-relaxed text-ink-500">
         {contact.formIntro}
+      </p>
+      <p className="mt-3 text-sm text-ink-600">
+        {dictionary.pages.application.requiredHint}
       </p>
 
       <div className="mt-7 grid gap-5">
@@ -59,7 +62,7 @@ export function ContactForm({ dictionary }: { dictionary: Dictionary }) {
             htmlFor="contact-message"
             className="text-xs font-semibold tracking-[0.16em] text-ink-500 uppercase"
           >
-            {contact.messageLabel}
+            {contact.messageLabel} <span aria-hidden="true">*</span>
           </label>
           <textarea
             id="contact-message"
@@ -67,14 +70,14 @@ export function ContactForm({ dictionary }: { dictionary: Dictionary }) {
             required
             value={message}
             onChange={(event) => setMessage(event.target.value)}
-            className="mt-2 min-h-28 w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-base text-ink-900 transition-colors outline-none focus:border-brand-500"
+            className="mt-2 min-h-28 w-full rounded-xl border border-ink-500 bg-white px-4 py-3 text-base text-ink-900 transition-colors focus:border-brand-600"
           />
         </div>
       </div>
 
       <button
         type="submit"
-        className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-600 sm:w-auto"
+        className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700 sm:w-auto"
       >
         {contact.submit}
         <ArrowRight className="h-4 w-4" />
@@ -105,6 +108,7 @@ function Field({
         className="text-xs font-semibold tracking-[0.16em] text-ink-500 uppercase"
       >
         {label}
+        {required ? <span aria-hidden="true"> *</span> : null}
       </label>
       <input
         id={id}
@@ -113,7 +117,7 @@ function Field({
         autoComplete={autoComplete}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-2 min-h-11 w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-base text-ink-900 transition-colors outline-none focus:border-brand-500"
+        className="mt-2 min-h-11 w-full rounded-xl border border-ink-500 bg-white px-4 py-3 text-base text-ink-900 transition-colors focus:border-brand-600"
       />
     </div>
   );

@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     // on NTFS/fuse volumes with this large static content tree.
     ignoreBuildErrors: true,
   },
+  experimental: {
+    // src/app/global-not-found.tsx: a 404 page with its own <html lang>.
+    globalNotFound: true,
+  },
   // Markdown lives outside `src/`; include it so serverless traces still see it.
   outputFileTracingIncludes: {
     "/*": ["./editorial/**/*"],

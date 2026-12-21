@@ -27,7 +27,7 @@ export function ProjectCard({
         className,
       )}
     >
-      <Link href={routes.project(locale, project.slug)} className="flex h-full flex-col">
+      <Link href={routes.project(locale, project.slug)} className="focus-inset flex h-full flex-col rounded-2xl">
         <span className="relative block aspect-[4/3] overflow-hidden border-b border-ink-200">
           <Image
             src={project.cover}

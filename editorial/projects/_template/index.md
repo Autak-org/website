@@ -16,4 +16,6 @@ cover_alt_en: Image description in English.
 contribution_de: Was neue Mitglieder tun können, auf Deutsch.
 contribution_en: What new members can pick up, in English.
 # videos: stair-climb, tilted-path
+# Who works on it — file names from editorial/members, comma separated:
+# members: adam-brunnmeier, jan-schauf
 ---
