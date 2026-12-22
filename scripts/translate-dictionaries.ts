@@ -4,6 +4,8 @@
  *
  *   npm run translate            # all translated locales
  *   npm run translate -- fr nl   # only the given ones
+ *   npm run translate -- --missing   # only strings that are new in en.ts;
+ *                                    # changed English texts need a full run
  *
  * Provider: DeepL when DEEPL_API_KEY is set, otherwise Google's public
  * translate endpoint, which needs no key but is rate limited — the script
@@ -14,6 +16,26 @@ import { mkdir, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { en } from "../src/i18n/dictionaries/en";
 import { translatedLocales, type Locale } from "../src/i18n/config";
+
+/**
+ * Our locale codes are short URL segments; the translation services want
+ * their own codes for a few of them.
+ */
+const GOOGLE_CODES: Partial<Record<Locale, string>> = {
+  zh: "zh-CN",
+  "zh-hk": "zh-TW",
+};
+
+const DEEPL_CODES: Partial<Record<Locale, string>> = {
+  pt: "PT-PT",
+  zh: "ZH-HANS",
+  "zh-hk": "ZH-HANT",
+};
+
+/** `zh-hk` is not a valid identifier, so the export is called `zh_hk`. */
+function identifier(locale: string) {
+  return locale.replace(/-/g, "_");
+}
 
 /** Terms that must survive translation untouched. */
 const GLOSSARY = [
@@ -77,7 +99,7 @@ async function translateWithDeepl(texts: string[], target: Locale, key: string) 
     body: JSON.stringify({
       text: texts,
       source_lang: "EN",
-      target_lang: target.toUpperCase(),
+      target_lang: DEEPL_CODES[target] ?? target.toUpperCase(),
     }),
   });
 
@@ -89,36 +111,88 @@ async function translateWithDeepl(texts: string[], target: Locale, key: string) 
   return data.translations.map((item) => item.text);
 }
 
-/** The public endpoint takes one string per request, so run a few at a time. */
-async function translateWithGoogle(texts: string[], target: Locale) {
-  return Promise.all(
-    texts.map(async (text) => {
-      const url =
-        "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en" +
-        `&tl=${target}&dt=t&q=${encodeURIComponent(text)}`;
+/**
+ * One request to Google's public endpoint (no key needed) with several
+ * strings at once; returns one translation per string, or null if it keeps
+ * failing.
+ */
+async function requestGoogle(texts: string[], target: Locale): Promise<string[] | null> {
+  const url =
+    "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=en" +
+    `&tl=${GOOGLE_CODES[target] ?? target}`;
+  const body = new URLSearchParams();
+  for (const text of texts) body.append("q", text);
 
-      for (let attempt = 0; attempt < 4; attempt += 1) {
-        try {
-          const response = await fetch(url);
-          if (response.ok) {
-            const data = (await response.json()) as [[string, string][]];
-            return data[0].map(([piece]) => piece).join("");
-          }
-        } catch {
-          // retried below
-        }
-        await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    try {
+      // POST, so long batches do not hit URL length limits.
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body,
+      });
+      if (response.ok) {
+        const data = (await response.json()) as string[] | string;
+        const list = Array.isArray(data) ? data : [data];
+        // Under load the endpoint sometimes answers with empty strings.
+        const complete = list.every((item, index) => item?.trim() || !texts[index].trim());
+        if (list.length === texts.length && complete) return list;
       }
+    } catch {
+      // retried below
+    }
+    // The endpoint answers 429 when called too often: back off generously.
+    await new Promise((resolve) => setTimeout(resolve, 2000 * 2 ** attempt));
+  }
+  return null;
+}
 
+/**
+ * The public endpoint is rate limited, so a whole chunk goes out as one
+ * request. If that fails, the strings are retried one by one and any that
+ * still fail stay English (with a warning).
+ */
+async function translateWithGoogle(texts: string[], target: Locale) {
+  const batch = await requestGoogle(texts, target);
+  if (batch) return batch;
+
+  const result: string[] = [];
+  for (const text of texts) {
+    const [translated] = (await requestGoogle([text], target)) ?? [null];
+    if (translated === null) {
       console.warn(`\n  kept English for: ${text.slice(0, 60)}…`);
-      return text;
-    }),
-  );
+    }
+    result.push(translated ?? text);
+  }
+  return result;
+}
+
+/**
+ * Swaps brand names for neutral tokens before translation, so they are not
+ * transliterated (e.g. "Autak" → "オータク"). Same idea as
+ * `protect_glossary` in scripts/translate/parse/editorial.py.
+ */
+function protectGlossary(text: string) {
+  let result = text;
+  const terms = [...GLOSSARY].sort((a, b) => b.length - a.length);
+  terms.forEach((term, index) => {
+    if (result.includes(term)) result = result.split(term).join(` ZZGL${index}ZZ `);
+  });
+  return result === text ? text : result.replace(/ {2,}/g, " ").trim();
 }
 
 /** Machine translation likes to "fix" brand names; put them back. */
 function restoreGlossary(source: string, translated: string) {
   let result = translated;
+
+  if (/ZZGL\d+ZZ/i.test(result)) {
+    const terms = [...GLOSSARY].sort((a, b) => b.length - a.length);
+    terms.forEach((term, index) => {
+      result = result.replace(new RegExp(`\\s*ZZGL${index}ZZ\\s*`, "gi"), ` ${term} `);
+    });
+    // No stray space before punctuation or at the ends.
+    result = result.replace(/ {2,}/g, " ").replace(/ ([.,;:!?)。、，])/g, "$1").trim();
+  }
 
   for (const term of GLOSSARY) {
     if (!source.includes(term)) continue;
@@ -132,15 +206,29 @@ function restoreGlossary(source: string, translated: string) {
   return result;
 }
 
-async function build(target: Locale) {
-  const entries = collect(en as unknown as Json);
-  const texts = entries.map((entry) => entry.text);
+/** Strings already translated in an earlier run, by path. */
+async function loadExisting(target: Locale) {
+  const { generated } = await import("../src/i18n/dictionaries/generated");
+  const dictionary = generated[target];
+  return new Map(
+    dictionary
+      ? collect(dictionary as unknown as Json).map((entry) => [entry.trail.join("."), entry.text])
+      : [],
+  );
+}
+
+async function build(target: Locale, onlyMissing: boolean) {
+  const existing = onlyMissing ? await loadExisting(target) : new Map<string, string>();
+  const entries = collect(en as unknown as Json).filter(
+    (entry) => !existing.has(entry.trail.join(".")),
+  );
+  const texts = entries.map((entry) => protectGlossary(entry.text));
   const key = process.env.DEEPL_API_KEY;
 
   console.log(`${target}: translating ${texts.length} strings…`);
 
   const translated: string[] = [];
-  const chunkSize = key ? 45 : 8;
+  const chunkSize = key ? 45 : 40;
 
   for (let index = 0; index < texts.length; index += chunkSize) {
     const chunk = texts.slice(index, index + chunkSize);
@@ -152,7 +240,7 @@ async function build(target: Locale) {
   }
   process.stdout.write("\n");
 
-  const map = new Map<string, string>();
+  const map = new Map<string, string>(existing);
   entries.forEach((entry, index) => {
     map.set(entry.trail.join("."), restoreGlossary(entry.text, translated[index]));
   });
@@ -169,7 +257,7 @@ async function build(target: Locale) {
       "",
       'import type { Dictionary } from "../de";',
       "",
-      `export const ${target}: Dictionary = ${JSON.stringify(dictionary, null, 2)};`,
+      `export const ${identifier(target)}: Dictionary = ${JSON.stringify(dictionary, null, 2)};`,
       "",
     ].join("\n"),
     "utf8",
@@ -194,14 +282,20 @@ async function writeBarrel(outDir: string) {
       "",
       'import type { Dictionary } from "../de";',
       'import type { Locale } from "../../config";',
-      ...found.map((locale) => `import { ${locale} } from "./${locale}";`),
+      ...found.map(
+        (locale) => `import { ${identifier(locale)} } from "./${locale}";`,
+      ),
       "",
       "/**",
       " * Barrel for the machine-translated dictionaries. Each entry is added by",
       " * `npm run translate`; locales missing here fall back to English.",
       " */",
       "export const generated: Partial<Record<Locale, Dictionary>> = {",
-      ...found.map((locale) => `  ${locale},`),
+      ...found.map((locale) =>
+        locale === identifier(locale)
+          ? `  ${locale},`
+          : `  "${locale}": ${identifier(locale)},`,
+      ),
       "};",
       "",
     ].join("\n"),
@@ -210,7 +304,9 @@ async function writeBarrel(outDir: string) {
 }
 
 async function main() {
-  const requested = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const onlyMissing = args.includes("--missing");
+  const requested = args.filter((arg) => !arg.startsWith("--"));
   const targets = (
     requested.length > 0 ? requested : [...translatedLocales]
   ) as Locale[];
@@ -220,7 +316,7 @@ async function main() {
       console.warn(`skipping ${target}: not in translatedLocales`);
       continue;
     }
-    await build(target);
+    await build(target, onlyMissing);
   }
 }
 

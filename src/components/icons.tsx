@@ -15,7 +15,8 @@ const base = {
 
 export function ArrowRight({ className }: IconProps) {
   return (
-    <svg {...base} className={className}>
+    // Mirrored on right-to-left pages, see globals.css.
+    <svg {...base} className={className} data-flip-rtl="">
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   );
@@ -53,6 +54,21 @@ export function Close({ className }: IconProps) {
   );
 }
 
+export function Pause({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <rect x="6" y="5" width="4" height="14" rx="1" />
+      <rect x="14" y="5" width="4" height="14" rx="1" />
+    </svg>
+  );
+}
+
 export function Play({ className }: IconProps) {
   return (
     <svg
@@ -63,25 +79,6 @@ export function Play({ className }: IconProps) {
       className={className}
     >
       <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" />
-    </svg>
-  );
-}
-
-export function Volume({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-    </svg>
-  );
-}
-
-export function VolumeOff({ className }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-      <path d="m22 9-6 6M16 9l6 6" />
     </svg>
   );
 }
@@ -115,6 +112,27 @@ export function Sparkle({ className }: IconProps) {
   return (
     <svg {...base} className={className}>
       <path d="M12 3.5 13.9 9l5.6 2-5.6 2-1.9 5.5L10.1 13l-5.6-2 5.6-2Z" />
+    </svg>
+  );
+}
+
+/** Wheelchair symbol for step-free access. */
+export function Accessible({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <circle cx="11" cy="4" r="1.75" />
+      <path d="M11 7.5v6h5l2.5 5.5" />
+      <path d="M11 10.5h4" />
+      <path d="M8 11a5.5 5.5 0 1 0 7.2 6.8" />
+    </svg>
+  );
+}
+
+/** Lines of short text: stands for Einfache Sprache. */
+export function PlainText({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M4 6h16M4 11h10M4 16h16M4 21h8" />
     </svg>
   );
 }

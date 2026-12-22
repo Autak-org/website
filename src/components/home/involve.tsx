@@ -19,11 +19,11 @@ export function Involve({ dictionary }: { dictionary: Dictionary }) {
   return (
     <section
       id="involve"
-      className="scroll-mt-header bg-brand-500 py-14 text-white sm:py-20 lg:py-28"
+      className="scroll-mt-header bg-brand-600 py-14 text-white sm:py-20 lg:py-28"
     >
       <Container>
         <Reveal className="max-w-2xl">
-          <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-white/80 uppercase">
+          <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-white uppercase">
             <span aria-hidden="true" className="h-px w-8 bg-white/60" />
             {involve.eyebrow}
           </p>
@@ -31,12 +31,12 @@ export function Involve({ dictionary }: { dictionary: Dictionary }) {
             {involve.title}
           </SectionHeading>
           <hr className="mt-7 border-0 border-t border-white/30" />
-          <p className="mt-7 text-lg leading-relaxed text-white/85">
+          <p className="mt-7 text-lg leading-relaxed text-white">
             {involve.subtitle}
           </p>
         </Reveal>
 
-        <ul className="mt-14 grid gap-6 md:grid-cols-3">
+        <ul className="mt-12 grid gap-6 md:grid-cols-3">
           {ids.map((id, index) => {
             const card = involve.cards[id];
             const { href, Icon } = meta[id];
@@ -60,16 +60,14 @@ export function Involve({ dictionary }: { dictionary: Dictionary }) {
                 </p>
                 <a
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700"
+                  className="mt-6 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700"
                 >
                   {card.cta}
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
                 {id === "donate" && (
                 <details className="mt-4 border-t border-ink-200 pt-4">
-                  <summary className="cursor-pointer text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700">
+                  <summary className="min-h-6 cursor-pointer py-0.5 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700">
                     {involve.bankLabel}
                   </summary>
                   <dl className="mt-4 space-y-3 text-sm">

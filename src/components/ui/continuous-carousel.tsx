@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { Pause, Play } from "@/components/icons";
 import { Carousel, type Slide } from "@/components/ui/carousel";
 import { cn } from "@/lib/cn";
 
@@ -18,7 +19,8 @@ function usePrefersReducedMotion() {
 }
 
 /**
- * Horizontally queued photos that scroll in an endless loop. Pauses on hover.
+ * Horizontally queued photos that scroll in an endless loop. Pauses on hover
+ * and with a button, so keyboard and touch users can stop it too (WCAG 2.2.2).
  * Falls back to the manual carousel when the visitor prefers reduced motion.
  */
 export function ContinuousCarousel({
@@ -28,11 +30,19 @@ export function ContinuousCarousel({
   className,
 }: {
   slides: readonly Slide[];
-  labels: { region: string; previous: string; next: string; slide: string };
+  labels: {
+    region: string;
+    previous: string;
+    next: string;
+    slide: string;
+    pause: string;
+    play: string;
+  };
   durationSec?: number;
   className?: string;
 }) {
   const reduceMotion = usePrefersReducedMotion();
+  const [paused, setPaused] = useState(false);
   const loop = [...slides, ...slides];
 
   if (reduceMotion) {
@@ -52,9 +62,21 @@ export function ContinuousCarousel({
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-ink-50 to-transparent sm:w-12" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-ink-50 to-transparent sm:w-12" />
 
+      <button
+        type="button"
+        onClick={() => setPaused((current) => !current)}
+        className="absolute top-3 right-4 z-20 inline-flex min-h-11 items-center gap-2 rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-900 shadow-sm transition-colors hover:border-brand-500 hover:text-brand-600 sm:right-6 lg:right-10"
+      >
+        {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+        {paused ? labels.play : labels.pause}
+      </button>
+
       <div
         className="gallery-marquee flex w-max gap-5 hover:[animation-play-state:paused]"
-        style={{ animationDuration: `${durationSec}s` }}
+        style={{
+          animationDuration: `${durationSec}s`,
+          animationPlayState: paused ? "paused" : undefined,
+        }}
       >
         {loop.map((slide, position) => {
           const original = position < slides.length;

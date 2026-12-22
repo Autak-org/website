@@ -33,7 +33,7 @@ export function Pillars({
           intro={pillars.subtitle}
         />
 
-        <ul className="mt-14 grid gap-6 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-6 lg:grid-cols-3">
           {pillarOrder.map((pillar, index) => {
             const Icon = icons[pillar];
             const copy = pillars.items[pillar];

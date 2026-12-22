@@ -17,8 +17,11 @@ export const nl: Dictionary = {
     "footerNav": "Voettekstnavigatie",
     "externalLink": "wordt geopend in een nieuw tabblad",
     "playVideo": "Speel video af",
-    "muteVideo": "Video dempen",
-    "unmuteVideo": "Dempen van video opheffen",
+    "pauseVideo": "Pauzeer video",
+    "watchOnYoutube": "Kijk op YouTube",
+    "documentText": "Lees de inhoud van het PDF-bestand als tekst",
+    "pauseGallery": "Pauzeer het scrollen",
+    "playGallery": "Ga verder met scrollen",
     "carousel": "Afbeeldingengalerij",
     "previousSlide": "Vorige afbeelding",
     "nextSlide": "Volgende afbeelding",
@@ -26,13 +29,20 @@ export const nl: Dictionary = {
     "breadcrumb": "Broodkruimel",
     "submenu": "Submenu openen"
   },
+  "plain": {
+    "toPlain": "Gewoon Duits",
+    "toStandard": "Standaard Duits",
+    "toPlainShort": "Vlak",
+    "toStandardShort": "Standaard",
+    "onlyStandard": "Deze tekst is alleen beschikbaar in de standaardtaal. Het is juridisch bindend."
+  },
   "nav": {
     "home": "Startpagina",
     "about": "Over ons",
     "projects": "Projecten",
     "news": "Nieuws",
-    "positions": "Scriptie- en stageplaatsen",
-    "positionsShort": "Scriptie/stage",
+    "positions": "Vrijwilligerswerk, stages en scripties",
+    "positionsShort": "Vrijwilligerswerk en vacatures",
     "shop": "Winkel",
     "contact": "Contact",
     "donate": "Doneer",
@@ -62,8 +72,8 @@ export const nl: Dictionary = {
     "memberHint": "Vul het lidmaatschapsformulier in",
     "meeting": "Neem deel aan de online bijeenkomst",
     "meetingHint": "Maandag om 17.00 uur en donderdag om 18.00 uur",
-    "positions": "Openstaande posities (onbetaald)",
-    "positionsHint": "Scripties en stages",
+    "positions": "Openstaande taken (onbetaald)",
+    "positionsHint": "Vrijwilligerswerk, stages en scripties",
     "donate": "Doneer",
     "donateHint": "100% gaat naar toegankelijkheid"
   },
@@ -74,7 +84,7 @@ export const nl: Dictionary = {
     "primary": "Ontdek de projecten",
     "secondary": "Steun de vereniging",
     "scroll": "Lees verder",
-    "imageAlt": "Twee Autak-leden in roze verenigings-T-shirts lachend naast een rolstoel op het Katschhof-plein voor de Dom van Aken."
+    "imageAlt": "Twee Autak -leden in roze verenigings-T-shirts lachend naast een rolstoel op het Katschhofplein voor de Aachen -kathedraal."
   },
   "mission": {
     "eyebrow": "Onze missie",
@@ -82,9 +92,9 @@ export const nl: Dictionary = {
     "lead": "Na even nadenken realiseren de meeste mensen zich dat een kleine trap of een te smalle deur een obstakel kan zijn, en je zult deze vraag met \"Nee\" moeten beantwoorden.",
     "body": [
       "Autak is een non-profitorganisatie die zich inzet om het leven van mensen met bijzondere behoeften een beetje gemakkelijker te maken. Wij zijn studenten uit heel verschillende vakgebieden en we bouwen aan mobiliteit die niemand achterlaat.",
-      "Met uw hulp kunnen we wereldwijd meer dan 140 miljoen rolstoelgebruikers bewust maken en ondersteunen met wat we ontwikkelen. 100% van de winst gaat terug naar ontwikkeling."
+      "Met uw hulp kunnen we het bewustzijn vergroten voor meer dan 140 miljoen rolstoelgebruikers wereldwijd en hen ondersteunen met wat we ontwikkelen. 100% van de winst gaat terug naar ontwikkeling."
     ],
-    "imageAlt": "Twee Autak-leden naast een roll-up banner met de tekst ‘Inclusion by Innovation’ met de drie pijlers hardware, software en bewustwording."
+    "imageAlt": "Twee Autak -leden naast een roll-up banner met de tekst ‘Inclusie door Innovatie’ met de drie pijlers hardware, software en bewustwording."
   },
   "pillars": {
     "eyebrow": "Drie pijlers",
@@ -109,6 +119,7 @@ export const nl: Dictionary = {
     }
   },
   "flagship": {
+    "videoDescription": "Korte reeks shots: metalen onderdelen, wielen en kabels in de werkplaats. Een hand boort een gat. Het team poseert bij CYBATHLON, een wedstrijd voor assistentietechnologie. Dan de arena met zijn obstakels, de rolstoelrugleuning met het Autak -logo en roze T-shirts met de tekst ‘Inclusion by Innovation’. De chauffeur, die een helm draagt, glimlacht. Eindelijk rolt de rolstoel op zijn sterwielen.",
     "eyebrow": "Ons prototype",
     "title": "Een wiel dat van een trap een gewoon stukje weg maakt",
     "body": [
@@ -120,26 +131,35 @@ export const nl: Dictionary = {
       "Openlijk ontwikkeld, gefinancierd als non-profitorganisatie"
     ],
     "cta": "Meer over de rolstoel",
-    "imageAlt": "Het huidige Autak-prototype: een zwarte rolstoel met roze Autak-logo en meerdere kleine wielen per zijde die traplopen mogelijk maken."
+    "imageAlt": "Het huidige Autak -prototype: een zwarte rolstoel met een roze Autak -logo en meerdere kleine wielen per zijde die traplopen mogelijk maken."
   },
   "gallery": {
     "eyebrow": "Glimpen",
     "title": "Vanuit de werkplaats en vanaf de straat",
-    "subtitle": "Foto's uit Aken: proefritten, evenementen en de mensen erachter."
+    "subtitle": "Foto's van Aachen: testritten, evenementen en de mensen erachter.",
+    "photos": {
+      "teamCathedral": "Het Autak -team verzamelde zich voor de Aachen -kathedraal.",
+      "outdoorEvent": "Rolstoelgebruikers op een buitenevenement Autak.",
+      "workshop": "In de werkplaats wordt gewerkt aan het prototype.",
+      "lasertag": "Rolstoellasergame in een verduisterde arena.",
+      "booth": "Beursstand met het rolstoelprototype.",
+      "cityStand": "Autak stand in het centrum van Aachen.",
+      "teamOutdoors": "Groepsfoto van het team buiten."
+    }
   },
   "press": {
     "eyebrow": "Druk op",
-    "title": "Autak over “Einfach geniaal”",
-    "body": "Het MDR-wetenschapsprogramma bezocht ons prototype en liet zien hoe de rolstoel trappen neemt.",
+    "title": "Autak op “ Einfach genial ”",
+    "body": "Het wetenschapsprogramma MDR bezocht ons prototype en liet zien hoe de rolstoel trappen neemt.",
     "watch": "Bekijk de functie",
-    "privacyNote": "YouTube-video's worden pas geladen nadat u erop klikt. Korte workshopclips worden gedempt wanneer ze in beeld scrollen.",
-    "videoTitle": "MDR “Einfach genial” op de Autak-rolstoel",
+    "videoNote": "Met ‘Kijken op YouTube’ ga je naar YouTube. Korte workshopclips hebben geen geluid en beginnen wanneer ze in beeld scrollen.",
+    "videoTitle": "MDR “ Einfach genial ” op de Autak rolstoel",
     "citations": "Meer dekking"
   },
   "projects": {
     "eyebrow": "Projecten",
     "title": "Waar wij aan werken",
-    "subtitle": "Van de monteurs tot de app, elk project begint bij ons team in Aken."
+    "subtitle": "Van de monteurs tot de app, elk project begint bij ons team in Aachen."
   },
   "partners": {
     "eyebrow": "Supporters",
@@ -176,20 +196,26 @@ export const nl: Dictionary = {
     "phoneLabel": "Telefoon",
     "addressLabel": "Clubruimte: Open bijeenkomsten op maandag om 17.00 uur en donderdag om 18.00 uur",
     "directions": "Bekijk op de kaart",
-    "imageAlt": "Een Autak-lid in een roze verenigings-T-shirt voor de Dom van Aken.",
-    "teamImageAlt": "Het Autak-team in de clubruimte: acht leden op banken voor een plantenmuur, waarvan één rolstoelgebruiker.",
+    "imageAlt": "Een Autak -lid in een roze verenigings-T-shirt voor de Aachen -kathedraal.",
+    "teamImageAlt": "Het Autak -team in de clubruimte: acht leden op banken voor een plantenmuur, waarvan één rolstoelgebruiker.",
     "formTitle": "Schrijf een bericht",
     "formIntro": "Het formulier opent uw e-mailclient met een bericht voorbereid voor info@autak.org.",
     "nameLabel": "Naam",
     "subjectLabel": "Onderwerp",
     "messageLabel": "Bericht",
     "submit": "Bericht verzenden",
-    "hours": "Open bijeenkomsten online en persoonlijk: maandag om 17.00 uur en donderdag om 18.00 uur"
+    "hours": "Open bijeenkomsten online en persoonlijk: maandag om 17.00 uur en donderdag om 18.00 uur",
+    "accessLabel": "Traploze toegang",
+    "access": "De ingang en de toiletdeur bevinden zich op de begane grond, zonder treden."
   },
   "pages": {
+    "sitemap": {
+      "title": "Sitemap",
+      "intro": "Alle pagina's van deze website in één oogopslag."
+    },
     "about": {
       "eyebrow": "Over ons",
-      "title": "Een interdisciplinair team uit Aken",
+      "title": "Een interdisciplinair team van Aachen",
       "intro": "Studenten van RWTH en FH Aachen en professionals die samenwerken aan toegankelijkheid.",
       "groups": {
         "team": {
@@ -198,7 +224,7 @@ export const nl: Dictionary = {
         },
         "alumni": {
           "title": "Alumni",
-          "body": "Zij hebben Autak gevormd en zijn verder gegaan, en veel van wat vandaag de dag de drijvende kracht is, kwam uit hun handen."
+          "body": "Ze hebben Autak gevormd en zijn verder gegaan, en veel van wat er vandaag de dag draait, kwam uit hun handen."
         },
         "supporters": {
           "title": "Supporters",
@@ -221,7 +247,8 @@ export const nl: Dictionary = {
       "videos": "Video's",
       "gallery": "Galerij",
       "nextProject": "Volgende project",
-      "contributeTitle": "Je kunt hier een bijdrage leveren"
+      "contributeTitle": "Je kunt hier een bijdrage leveren",
+      "participantsTitle": "Wie is erbij betrokken"
     },
     "news": {
       "eyebrow": "Nieuws",
@@ -235,19 +262,43 @@ export const nl: Dictionary = {
         "team": "Team",
         "product": "Product"
       },
-      "wheelHint": "Het sterwiel draait terwijl je leest."
+      "wheelHint": "Het sterwiel draait terwijl je leest.",
+      "toProject": "Ga naar het project"
+    },
+    "stories": {
+      "kinds": {
+        "reportage": "Rapport",
+        "portrait": "Portret"
+      },
+      "reportagesTitle": "Rapporten",
+      "reportagesIntro": "Met foto's van de werkplaats en onze evenementen.",
+      "portraitsTitle": "Portretten",
+      "portraitsIntro": "Vrijwilligers vertellen hoe ze bij Autak terecht zijn gekomen en waar ze aan werken.",
+      "readMore": "Lees meer",
+      "portraitOf": "Portret van",
+      "backToNews": "Terug naar het nieuws",
+      "backToMembers": "Terug naar “Voor leden”"
     },
     "positions": {
-      "eyebrow": "Scriptie- en stageplaatsen",
+      "eyebrow": "Vrijwilligerswerk, stages en scripties",
       "title": "Gebruik je talent en doe nieuwe ervaring op",
       "intro": "Ons team verandert voortdurend en is afhankelijk van mensen zoals jij. Breng jouw ervaring in en draag bij aan de onafhankelijkheid van de mensen die gebruiken wat wij bouwen.",
       "openTitle": "Openstaande posities (onbetaald)",
-      "openIntro": "Elke functie kan een stage, een scriptie of gewoon werk bij de vereniging zijn.",
+      "openIntro": "Elke taak kan vrijwilligerswerk, een stage of een scriptie zijn. In het profiel staan ​​de tijdsbesteding, voorkennis en contactpersoon vermeld en u kunt direct solliciteren.",
       "kinds": {
         "thesis": "Stelling",
         "internship": "Stage",
-        "both": "Scriptie of stage"
+        "both": "Scriptie of stage",
+        "volunteer": "Vrijwilligerswerk"
       },
+      "effortLabel": "Tijdsbesteding",
+      "periodLabel": "Periode",
+      "skillsLabel": "Voorkennis",
+      "contactLabel": "Contactpersoon",
+      "byArrangement": "Op afspraak",
+      "applyCta": "Profiel & sollicitatie",
+      "backToList": "Alle openstaande taken",
+      "profileTitle": "Profiel",
       "taskLabel": "Wat het inhoudt",
       "learnLabel": "Wat je gaat leren",
       "fieldLabel": "Veld",
@@ -256,6 +307,34 @@ export const nl: Dictionary = {
       "proposalCta": "Download het voorstel (PDF)",
       "nothingTitle": "Niets voor jou hier?",
       "nothingBody": "Kom naar onze wekelijkse bijeenkomst en vind iets. Er is voor iedereen iets te doen."
+    },
+    "application": {
+      "title": "Solliciteer nu",
+      "intro": "Vertel ons kort wie u bent en waarom de taak u interesseert. Wij nemen binnen twee weken contact met u op.",
+      "positionLabel": "Taak",
+      "nameLabel": "Naam",
+      "emailLabel": "E-mail",
+      "phoneLabel": "Telefoon",
+      "motivationLabel": "Waarom interesseert deze taak jou?",
+      "motivationHint": "Een paar zinnen zijn voldoende.",
+      "cvLabel": "CV",
+      "cvHint": "PDF of Word, maximaal 5 MB.",
+      "privacyHint": "Voor de afhandeling van uw aanvraag verwerken wij uw gegevens. U kunt meer lezen in onze",
+      "privacyLink": "Privacybeleid",
+      "requiredHint": "Velden gemarkeerd met een * zijn verplicht.",
+      "optional": "optioneel",
+      "submit": "Sollicitatie versturen",
+      "errorSummary": "Controleer uw gegevens:",
+      "errors": {
+        "name": "Voer uw naam in.",
+        "email": "Voer uw e-mailadres in.",
+        "emailFormat": "Voer een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.com.",
+        "motivation": "Schrijf kort waarom de taak u interesseert.",
+        "cvType": "Upload uw CV als PDF- of Word-bestand.",
+        "cvSize": "Het bestand is groter dan 5 MB."
+      },
+      "notConnected": "Let op: verzenden is nog niet ingesteld. Tot die tijd kunt u zich per e-mail aanmelden bij info@autak.org.",
+      "sent": "Je gegevens zijn compleet. Verzenden is nog niet ingesteld: mail uw sollicitatie en CV naar info@autak.org."
     },
     "shop": {
       "eyebrow": "Winkel",
@@ -281,24 +360,26 @@ export const nl: Dictionary = {
       "privacy": "Privacybeleid",
       "statutes": "Statuten",
       "contributions": "Schema van bijdragen",
+      "accessibility": "Toegankelijkheidsverklaring",
       "intro": {
         "imprint": "Identificatie van de aanbieder zoals vereist door de Duitse wet.",
         "privacy": "Hoe wij omgaan met persoonsgegevens.",
         "statutes": "De statuten van Autak e.V.",
-        "contributions": "Het door de algemene vergadering vastgestelde schema van bijdragen."
+        "contributions": "Het door de algemene vergadering vastgestelde schema van bijdragen.",
+        "accessibility": "Hoe toegankelijk deze website is en hoe u belemmeringen bij ons kunt melden."
       },
       "otherDocuments": "Andere documenten"
     },
     "partners": {
       "eyebrow": "Voor partners",
-      "title": "Wat u kunt verwachten van het werken met Autak",
-      "intro": "Sponsoring, samenwerking en contractontwikkeling: we bouwen prototypes in plaats van slidedecks en zijn open over waar elke euro naartoe gaat.",
+      "title": "Wat je kunt verwachten van het werken met Autak",
+      "intro": "Wij zijn afhankelijk van sponsoring en samenwerkingsverbanden. In ruil daarvoor kunnen we alle fondsen en goederen rechtstreeks in ons werk steken om producten van hoge kwaliteit te creëren. Iedere helpende hand is welkom en daarom maken wij er een punt van om in de kijker te zetten wie onze sponsors zijn.",
       "pressTitle": "In het openbaar",
       "pressIntro": "Ons werk is al te zien geweest in reportages variërend van regionale uitzendingen tot innovatieprogramma’s. Over het algemeen streven we ernaar om onze sponsors aan het publiek onder de aandacht te brengen.",
       "videoTitle": "Bekijk waar wij aan werken",
       "videoIntro": "In plaats van een brochure: beelden van de werkplaats, proefritten en evenementen.",
       "capabilitiesTitle": "Locatie en mogelijkheden",
-      "capabilitiesIntro": "Wat we meenemen in Aken.",
+      "capabilitiesIntro": "Wat wij meenemen in Aachen.",
       "financeTitle": "Waar het geld naartoe gaat",
       "financeIntro": "Als non-profitorganisatie moeten alle fondsen worden besteed in overeenstemming met onze statuten. Concreet betekent dit dat ook gelden die niet voor een specifiek doel bestemd zijn, worden ingezet ter ondersteuning van de ontwikkeling van onze teams. Voor meer informatie kunt u onze statuten lezen.",
       "finance": [
@@ -330,7 +411,7 @@ export const nl: Dictionary = {
       "title": "Maandag om 17.00 uur en donderdag om 18.00 uur",
       "intro": "Solderen, ontwerpen, programmeren, schrijven en organiseren zijn allemaal vaardigheden die we niet alleen nodig hebben, maar die we ook kunnen leren.",
       "meetingTitle": "Kom naar een open bijeenkomst",
-      "meetingBody": "Open bijeenkomsten persoonlijk en online elke maandag om 17.00 uur en elke donderdag om 18.00 uur.\n\n Er is geen voorafgaande registratie vereist. Kom gewoon langs en doe mee!",
+      "meetingBody": "Open bijeenkomsten persoonlijk en online elke maandag om 17.00 uur en elke donderdag om 18.00 uur.\n\nKom gerust eens langs en doe mee. Als je je vooraf aanmeldt, weten we dat je komt en nemen we de tijd voor je.",
       "meetingCta": "Neem deel aan de online bijeenkomst",
       "meetingWhere": "Of kom langs",
       "videoTitle": "Evenementen en workshops",
@@ -339,6 +420,43 @@ export const nl: Dictionary = {
       "voicesIntro": "Hoe leden bij ons zijn begonnen.",
       "projectsTitle": "Projecten op zoek naar mensen",
       "projectsIntro": "Als u niets kunt vinden, waarom komt u dan niet langs en start u uw eigen project?",
+      "stepsTitle": "Hoe u aan de slag kunt gaan",
+      "stepsIntro": "Wij ondersteunen u vanaf uw eerste ontmoeting tot aan uw eerste eigen taak.",
+      "steps": [
+        {
+          "title": "Meld u aan voor een teambijeenkomst",
+          "body": "Schrijf je hieronder in voor een bijeenkomst, online of in onze clubruimte."
+        },
+        {
+          "title": "Leer ons kennen",
+          "body": "Tijdens de bijeenkomst maak je kennis met het team en onze projecten. Vertel ons wat u interesseert."
+        },
+        {
+          "title": "Probeer het eens",
+          "body": "Neem vrijblijvend een paar weken de tijd om een ​​project te onderzoeken."
+        },
+        {
+          "title": "Eerste taak met een mentor",
+          "body": "Je neemt een kleine eerste taak op je. Een ervaren lid ondersteunt jou als mentor."
+        }
+      ],
+      "signupTitle": "Meld u aan voor een teambijeenkomst",
+      "signupIntro": "Het formulier opent uw e-mailprogramma met een voorbereide aanmelding bij info@autak.org.",
+      "signupNameLabel": "Naam",
+      "signupOptional": "optioneel",
+      "signupDateLabel": "Welke bijeenkomst?",
+      "signupDates": {
+        "monday": "Maandag, 17:00 uur",
+        "thursday": "Donderdag, 18:00 uur"
+      },
+      "signupModeLabel": "Hoe ga je meedoen?",
+      "signupModes": {
+        "online": "Online",
+        "onsite": "Persoonlijk in de clubkamer"
+      },
+      "signupNoteLabel": "Waar ben je in geïnteresseerd?",
+      "signupSubmit": "Aanmelding versturen",
+      "signupSubject": "Meld u aan voor de teambijeenkomst",
       "ctaTitle": "Klaar om te beginnen?",
       "ctaBody": "Lid worden gaat via het lidmaatschapsformulier. Maar kom gerust vooraf even langs om kennis met ons te maken."
     }

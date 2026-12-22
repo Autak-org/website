@@ -5,8 +5,8 @@ import type { Dictionary } from "../de";
 
 export const fr: Dictionary = {
   "meta": {
-    "title": "Autak e.V. — Inclusion dans l'innovation",
-    "description": "Autak e.V. construit un fauteuil roulant monte-escalier, des logiciels accessibles et une sensibilisation à l'inclusion."
+    "title": "Autak e.V. — Inclusion dans l’innovation",
+    "description": "Autak e.V. construit un fauteuil roulant monte-escalier, un logiciel accessible et une sensibilisation à l'inclusion."
   },
   "a11y": {
     "skipToContent": "Passer au contenu",
@@ -17,8 +17,11 @@ export const fr: Dictionary = {
     "footerNav": "Navigation en pied de page",
     "externalLink": "s'ouvre dans un nouvel onglet",
     "playVideo": "Lire la vidéo",
-    "muteVideo": "Vidéo muette",
-    "unmuteVideo": "Activer le son de la vidéo",
+    "pauseVideo": "Mettre la vidéo en pause",
+    "watchOnYoutube": "Regarder sur YouTube",
+    "documentText": "Lire le contenu du fichier PDF sous forme de texte",
+    "pauseGallery": "Suspendre le défilement",
+    "playGallery": "Reprendre le défilement",
     "carousel": "Galerie d'images",
     "previousSlide": "Image précédente",
     "nextSlide": "Image suivante",
@@ -26,13 +29,20 @@ export const fr: Dictionary = {
     "breadcrumb": "Fil d'Ariane",
     "submenu": "Ouvrir le sous-menu"
   },
+  "plain": {
+    "toPlain": "Allemand simple",
+    "toStandard": "Allemand standard",
+    "toPlainShort": "Plaine",
+    "toStandardShort": "Standard",
+    "onlyStandard": "Ce texte est uniquement disponible dans la langue standard. C’est juridiquement contraignant."
+  },
   "nav": {
     "home": "Page d'accueil",
     "about": "À propos de nous",
     "projects": "Projets",
     "news": "Nouvelles",
-    "positions": "Postes de thèse et de stage",
-    "positionsShort": "Thèse/stage",
+    "positions": "Bénévolat, stages & thèses",
+    "positionsShort": "Bénévolat et postes",
     "shop": "Boutique",
     "contact": "Contact",
     "donate": "Faire un don",
@@ -62,8 +72,8 @@ export const fr: Dictionary = {
     "memberHint": "Remplissez le formulaire d'adhésion",
     "meeting": "Rejoignez la réunion en ligne",
     "meetingHint": "Les lundis à 17h00 et jeudis à 18h00",
-    "positions": "Postes ouverts (non rémunérés)",
-    "positionsHint": "Thèses et stages",
+    "positions": "Tâches ouvertes (non rémunérées)",
+    "positionsHint": "Bénévolat, stages et thèses",
     "donate": "Faire un don",
     "donateHint": "100 % va à l'accessibilité"
   },
@@ -74,7 +84,7 @@ export const fr: Dictionary = {
     "primary": "Découvrez les projets",
     "secondary": "Soutenez l'association",
     "scroll": "Continuez à lire",
-    "imageAlt": "Deux membres d'Autak en T-shirts roses de l'association souriant à côté d'un fauteuil roulant sur la place Katschhof devant la cathédrale d'Aix-la-Chapelle."
+    "imageAlt": "Deux membres du Autak en T-shirt rose de l'association souriant à côté d'un fauteuil roulant sur la place Katschhof devant la cathédrale Aachen."
   },
   "mission": {
     "eyebrow": "Notre mission",
@@ -84,7 +94,7 @@ export const fr: Dictionary = {
       "Autak est une association à but non lucratif qui œuvre pour rendre la vie un peu plus facile aux personnes ayant des besoins particuliers. Nous sommes des étudiants issus de domaines très différents et nous construisons une mobilité qui ne laisse personne de côté.",
       "Avec votre aide, nous pouvons sensibiliser plus de 140 millions d’utilisateurs de fauteuils roulants dans le monde et les soutenir avec ce que nous développons. 100 % des bénéfices sont reversés au développement."
     ],
-    "imageAlt": "Deux membres d'Autak à côté d'une bannière enroulable indiquant « Inclusion par l'innovation » avec les trois piliers matériel, logiciel et sensibilisation."
+    "imageAlt": "Deux membres du Autak à côté d'une bannière enroulable indiquant « Inclusion par l'innovation » avec les trois piliers matériel, logiciel et sensibilisation."
   },
   "pillars": {
     "eyebrow": "Trois piliers",
@@ -109,6 +119,7 @@ export const fr: Dictionary = {
     }
   },
   "flagship": {
+    "videoDescription": "Courte séquence de plans: pièces métalliques, roues et câbles dans l'atelier. Une main perce un trou. L'équipe pose au CYBATHLON, un concours de technologie d'assistance. Puis l'arène avec ses obstacles, le dossier du fauteuil roulant avec le logo Autak et les T-shirts roses portant l'inscription « Inclusion by Innovation ». Le chauffeur, casqué, sourit. Enfin, le fauteuil roulant roule sur ses roues en étoile.",
     "eyebrow": "Notre prototype",
     "title": "Une roue qui transforme les escaliers en un simple tronçon de route",
     "body": [
@@ -120,26 +131,35 @@ export const fr: Dictionary = {
       "Développé ouvertement, financé en tant qu'organisation à but non lucratif"
     ],
     "cta": "En savoir plus sur le fauteuil roulant",
-    "imageAlt": "Le prototype Autak actuel : un fauteuil roulant noir avec un logo Autak rose et plusieurs petites roues de chaque côté qui permettent de monter les escaliers."
+    "imageAlt": "Le prototype actuel du Autak: un fauteuil roulant noir avec un logo rose Autak et plusieurs petites roues de chaque côté qui permettent de monter les escaliers."
   },
   "gallery": {
     "eyebrow": "Aperçus",
     "title": "De l'atelier et de la rue",
-    "subtitle": "Photos d'Aix-la-Chapelle : essais routiers, événements et personnes derrière eux."
+    "subtitle": "Photos du Aachen: essais routiers, événements et personnes derrière eux.",
+    "photos": {
+      "teamCathedral": "L'équipe Autak s'est rassemblée devant la cathédrale Aachen.",
+      "outdoorEvent": "Utilisateurs de fauteuil roulant lors d'un événement Autak en plein air.",
+      "workshop": "Travail sur le prototype en atelier.",
+      "lasertag": "Jeu laser en fauteuil roulant dans une arène sombre.",
+      "booth": "Stand de salon avec le prototype de fauteuil roulant.",
+      "cityStand": "Stand Autak dans le centre-ville de Aachen.",
+      "teamOutdoors": "Photo de groupe de l’équipe en extérieur."
+    }
   },
   "press": {
     "eyebrow": "Presse",
-    "title": "Autak sur « Einfach génial »",
+    "title": "Autak sur « Einfach genial »",
     "body": "Le programme scientifique MDR a visité notre prototype et a montré comment le fauteuil roulant monte les escaliers.",
     "watch": "Regardez la fonctionnalité",
-    "privacyNote": "Les vidéos YouTube ne se chargent qu'après avoir cliqué. Les courts clips d'atelier sont mis en sourdine lorsqu'ils défilent.",
+    "videoNote": "« Regarder sur YouTube » vous amène à YouTube. Les courts clips d'atelier n'ont pas de son et démarrent lorsqu'ils défilent.",
     "videoTitle": "MDR « Einfach genial » sur le fauteuil roulant Autak",
     "citations": "Plus de couverture"
   },
   "projects": {
     "eyebrow": "Projets",
     "title": "Ce sur quoi nous travaillons",
-    "subtitle": "De la mécanique à l'application, chaque projet commence avec notre équipe à Aix-la-Chapelle."
+    "subtitle": "De la mécanique à l'application, chaque projet commence avec notre équipe dans Aachen."
   },
   "partners": {
     "eyebrow": "Partisans",
@@ -176,21 +196,27 @@ export const fr: Dictionary = {
     "phoneLabel": "Téléphone",
     "addressLabel": "Salle Club : Réunions ouvertes le lundi à 17h00 et le jeudi à 18h00",
     "directions": "Voir sur la carte",
-    "imageAlt": "Un membre d'Autak portant un T-shirt rose de l'association devant la cathédrale d'Aix-la-Chapelle.",
-    "teamImageAlt": "L'équipe Autak dans la salle du club : huit membres assis sur des canapés devant un mur végétal, dont un en fauteuil roulant.",
+    "imageAlt": "Un membre du Autak portant un T-shirt rose de l'association devant la cathédrale Aachen.",
+    "teamImageAlt": "L'équipe Autak dans la salle du club: huit membres sur des canapés devant un mur végétal, dont un en fauteuil roulant.",
     "formTitle": "Écrire un message",
     "formIntro": "Le formulaire ouvre votre client de messagerie avec un message préparé pour info@autak.org.",
     "nameLabel": "Nom",
     "subjectLabel": "Sujet",
     "messageLabel": "Message",
     "submit": "Envoyer un message",
-    "hours": "Réunions ouvertes en ligne et en personne : les lundis à 17h00 et les jeudis à 18h00"
+    "hours": "Réunions ouvertes en ligne et en personne : les lundis à 17h00 et les jeudis à 18h00",
+    "accessLabel": "Accès sans marche",
+    "access": "L'entrée et la porte des toilettes sont au rez-de-chaussée, sans marches."
   },
   "pages": {
+    "sitemap": {
+      "title": "Plan du site",
+      "intro": "Toutes les pages de ce site Web en un coup d'œil."
+    },
     "about": {
       "eyebrow": "À propos de nous",
-      "title": "Une équipe interdisciplinaire d’Aix-la-Chapelle",
-      "intro": "Des étudiants de RWTH et de FH Aix-la-Chapelle et des professionnels qui travaillent ensemble sur l'accessibilité.",
+      "title": "Une équipe interdisciplinaire de Aachen",
+      "intro": "Étudiants de RWTH et FH Aachen et professionnels qui travaillent ensemble sur l'accessibilité.",
       "groups": {
         "team": {
           "title": "Notre équipe",
@@ -198,7 +224,7 @@ export const fr: Dictionary = {
         },
         "alumni": {
           "title": "Anciens élèves",
-          "body": "Ils ont façonné Autak et ont évolué, et une grande partie de ce qui la motive aujourd’hui est venue de leurs mains."
+          "body": "Ils ont façonné Autak et ont évolué, et une grande partie de ce qui motive aujourd’hui vient de leurs mains."
         },
         "supporters": {
           "title": "Partisans",
@@ -221,7 +247,8 @@ export const fr: Dictionary = {
       "videos": "Vidéos",
       "gallery": "Galerie",
       "nextProject": "Projet suivant",
-      "contributeTitle": "Vous pouvez contribuer ici"
+      "contributeTitle": "Vous pouvez contribuer ici",
+      "participantsTitle": "Qui est impliqué"
     },
     "news": {
       "eyebrow": "Nouvelles",
@@ -235,19 +262,43 @@ export const fr: Dictionary = {
         "team": "Équipe",
         "product": "Produit"
       },
-      "wheelHint": "La roue étoilée tourne pendant que vous lisez."
+      "wheelHint": "La roue étoilée tourne pendant que vous lisez.",
+      "toProject": "Aller au projet"
+    },
+    "stories": {
+      "kinds": {
+        "reportage": "Rapport",
+        "portrait": "Portrait"
+      },
+      "reportagesTitle": "Rapports",
+      "reportagesIntro": "Avec des photos de l'atelier et de nos événements.",
+      "portraitsTitle": "Portraits",
+      "portraitsIntro": "Les bénévoles racontent comment ils sont arrivés à Autak et sur quoi ils travaillent.",
+      "readMore": "En savoir plus",
+      "portraitOf": "Portrait de",
+      "backToNews": "Retour aux actualités",
+      "backToMembers": "Retour à « Pour les membres »"
     },
     "positions": {
-      "eyebrow": "Postes de thèse et de stage",
+      "eyebrow": "Bénévolat, stages & thèses",
       "title": "Utilisez votre talent et acquérez une nouvelle expérience",
       "intro": "Notre équipe est en constante évolution et dépend de personnes comme vous. Apportez votre expérience et contribuez à l’indépendance des personnes qui utilisent ce que nous construisons.",
       "openTitle": "Postes ouverts (non rémunérés)",
-      "openIntro": "Chaque poste peut être un stage, une thèse, ou simplement un travail au sein de l'association.",
+      "openIntro": "Chaque tâche peut être du bénévolat, un stage ou une thèse. Le profil indique le temps consacré, les connaissances préalables et la personne de contact, et vous pouvez postuler directement ici.",
       "kinds": {
         "thesis": "Thèse",
         "internship": "Stage",
-        "both": "Thèse ou stage"
+        "both": "Thèse ou stage",
+        "volunteer": "Volontariat"
       },
+      "effortLabel": "Engagement de temps",
+      "periodLabel": "Période",
+      "skillsLabel": "Connaissances préalables",
+      "contactLabel": "Personne de contact",
+      "byArrangement": "Sur rendez-vous",
+      "applyCta": "Profil & candidature",
+      "backToList": "Toutes les tâches ouvertes",
+      "profileTitle": "Profil",
       "taskLabel": "Ce que cela implique",
       "learnLabel": "Ce que vous apprendrez",
       "fieldLabel": "Champ",
@@ -256,6 +307,34 @@ export const fr: Dictionary = {
       "proposalCta": "Téléchargez la proposition (PDF)",
       "nothingTitle": "Rien pour toi ici ?",
       "nothingBody": "Venez à notre réunion hebdomadaire et trouvez quelque chose. Il y a quelque chose à faire pour tout le monde."
+    },
+    "application": {
+      "title": "Postulez maintenant",
+      "intro": "Dites-nous brièvement qui vous êtes et pourquoi la tâche vous intéresse. Nous vous répondrons dans un délai de deux semaines.",
+      "positionLabel": "Tâche",
+      "nameLabel": "Nom",
+      "emailLabel": "E-mail",
+      "phoneLabel": "Téléphone",
+      "motivationLabel": "Pourquoi cette tâche vous intéresse-t-elle ?",
+      "motivationHint": "Quelques phrases suffisent.",
+      "cvLabel": "CV",
+      "cvHint": "PDF ou Word, 5 Mo maximum.",
+      "privacyHint": "Nous traitons vos coordonnées pour traiter votre candidature. Vous pouvez en savoir plus dans notre",
+      "privacyLink": "Politique de confidentialité",
+      "requiredHint": "Les champs marqués * sont obligatoires.",
+      "optional": "facultatif",
+      "submit": "Envoyer la candidature",
+      "errorSummary": "Veuillez vérifier vos coordonnées :",
+      "errors": {
+        "name": "Veuillez entrer votre nom.",
+        "email": "Veuillez entrer votre adresse e-mail.",
+        "emailFormat": "Veuillez saisir une adresse e-mail valide, par exemple nom@exemple.com.",
+        "motivation": "Veuillez écrire brièvement pourquoi la tâche vous intéresse.",
+        "cvType": "Veuillez télécharger votre CV sous forme de fichier PDF ou Word.",
+        "cvSize": "Le fichier fait plus de 5 Mo."
+      },
+      "notConnected": "Remarque : l'envoi n'est pas encore configuré. D'ici là, veuillez postuler par email à info@autak.org.",
+      "sent": "Vos coordonnées sont complètes. L'envoi n'est pas encore configuré : veuillez envoyer votre candidature et votre CV à info@autak.org."
     },
     "shop": {
       "eyebrow": "Boutique",
@@ -281,11 +360,13 @@ export const fr: Dictionary = {
       "privacy": "Politique de confidentialité",
       "statutes": "Statuts",
       "contributions": "Barème des cotisations",
+      "accessibility": "Déclaration d'accessibilité",
       "intro": {
         "imprint": "Identification du fournisseur comme l'exige la loi allemande.",
         "privacy": "Comment nous traitons les données personnelles.",
-        "statutes": "Les statuts d'Autak e.V.",
-        "contributions": "Le barème des cotisations adopté par l'assemblée générale."
+        "statutes": "Les statuts de Autak e.V.",
+        "contributions": "Le barème des cotisations adopté par l'assemblée générale.",
+        "accessibility": "Dans quelle mesure ce site Web est-il accessible et comment nous signaler les obstacles."
       },
       "otherDocuments": "Autres documents"
     },
@@ -298,7 +379,7 @@ export const fr: Dictionary = {
       "videoTitle": "Découvrez sur quoi nous travaillons",
       "videoIntro": "Au lieu d'une brochure : des images de l'atelier, des essais routiers et des événements.",
       "capabilitiesTitle": "Emplacement et capacités",
-      "capabilitiesIntro": "Ce que nous apportons avec nous à Aix-la-Chapelle.",
+      "capabilitiesIntro": "Ce que nous apportons avec nous dans Aachen.",
       "financeTitle": "Où va l'argent",
       "financeIntro": "En tant qu'organisation à but non lucratif, tous les fonds doivent être dépensés conformément à nos statuts. Concrètement, cela signifie que même les fonds qui ne sont pas affectés à un objectif précis sont utilisés pour soutenir le développement de nos équipes. Pour plus d’informations, veuillez lire nos statuts.",
       "finance": [
@@ -313,7 +394,6 @@ export const fr: Dictionary = {
       ],
       "ctaTitle": "Parlons de travailler ensemble",
       "ctaBody": "Dons en nature, capacité de fabrication, financement ou projet commun : nous sommes ouverts à vos suggestions et idées."
-
     },
     "users": {
       "eyebrow": "Pour les utilisateurs",
@@ -331,7 +411,7 @@ export const fr: Dictionary = {
       "title": "Lundi à 17h00 et jeudi à 18h00",
       "intro": "Souder, concevoir, programmer, écrire et organiser sont autant de compétences dont nous avons non seulement besoin, mais que nous pouvons également enseigner.",
       "meetingTitle": "Venez à une réunion ouverte",
-      "meetingBody": "Réunions ouvertes en personne et en ligne tous les lundis à 17h00 et tous les jeudis à 18h00.\n\n Aucune inscription préalable n’est requise. Passez nous voir et participez !",
+      "meetingBody": "Réunions ouvertes en personne et en ligne tous les lundis à 17h00 et tous les jeudis à 18h00.\n\nPassez nous voir et participez. Si vous vous inscrivez à l'avance, nous savons que vous venez et prenons du temps pour vous.",
       "meetingCta": "Rejoignez la réunion en ligne",
       "meetingWhere": "Ou passez nous voir",
       "videoTitle": "Événements et ateliers",
@@ -340,6 +420,43 @@ export const fr: Dictionary = {
       "voicesIntro": "Comment les membres ont commencé avec nous.",
       "projectsTitle": "Projets à la recherche de personnes",
       "projectsIntro": "Si vous ne trouvez rien, pourquoi ne pas passer nous voir et démarrer votre propre projet ?",
+      "stepsTitle": "Comment commencer",
+      "stepsIntro": "Nous vous accompagnons de votre première rencontre jusqu'à votre première tâche personnelle.",
+      "steps": [
+        {
+          "title": "Inscrivez-vous à une réunion d'équipe",
+          "body": "Inscrivez-vous à une réunion ci-dessous, en ligne ou dans notre salle du club."
+        },
+        {
+          "title": "Apprenez à nous connaître",
+          "body": "Lors de la réunion, vous faites connaissance avec l'équipe et nos projets. Dites-nous ce qui vous intéresse."
+        },
+        {
+          "title": "Essayez-le",
+          "body": "Passez quelques semaines à étudier un projet, sans engagement."
+        },
+        {
+          "title": "Première tâche avec un mentor",
+          "body": "Vous assumez une petite première tâche. Un membre expérimenté vous soutient en tant que mentor."
+        }
+      ],
+      "signupTitle": "Inscrivez-vous à une réunion d'équipe",
+      "signupIntro": "Le formulaire ouvre votre programme de messagerie avec une inscription préparée à info@autak.org.",
+      "signupNameLabel": "Nom",
+      "signupOptional": "facultatif",
+      "signupDateLabel": "Quelle réunion ?",
+      "signupDates": {
+        "monday": "Lundi, 17h00",
+        "thursday": "Jeudi, 18h00"
+      },
+      "signupModeLabel": "Comment allez-vous rejoindre ?",
+      "signupModes": {
+        "online": "En ligne",
+        "onsite": "En personne dans la salle du club"
+      },
+      "signupNoteLabel": "Qu'est-ce qui vous intéresse ?",
+      "signupSubmit": "Envoyer l'inscription",
+      "signupSubject": "Inscription à la réunion d'équipe",
       "ctaTitle": "Prêt à commencer ?",
       "ctaBody": "Devenir membre passe par le formulaire d'adhésion. Mais n'hésitez pas à passer nous voir au préalable et à faire notre connaissance."
     }
@@ -359,7 +476,7 @@ export const fr: Dictionary = {
     "or": "ou"
   },
   "footer": {
-    "tagline": "Inclusion dans l'innovation.",
+    "tagline": "Inclusion dans l’innovation.",
     "sitemap": "Pages",
     "audiences": "Pour toi",
     "legal": "Légal",

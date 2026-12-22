@@ -32,7 +32,7 @@ export function NewsPreview({
           }
         />
 
-        <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {newsByDate.slice(0, 3).map((item, index) => (
             <Reveal as="li" key={item.slug} delay={index * 90}>
               <NewsCard item={item} locale={locale} dictionary={dictionary} />

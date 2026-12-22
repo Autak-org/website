@@ -16,8 +16,11 @@ export const en: Dictionary = {
     footerNav: "Footer navigation",
     externalLink: "opens in a new tab",
     playVideo: "Play video",
-    muteVideo: "Mute video",
-    unmuteVideo: "Unmute video",
+    pauseVideo: "Pause video",
+    watchOnYoutube: "Watch on YouTube",
+    documentText: "Read the content of the PDF file as text",
+    pauseGallery: "Pause scrolling",
+    playGallery: "Resume scrolling",
     carousel: "Image gallery",
     previousSlide: "Previous image",
     nextSlide: "Next image",
@@ -26,14 +29,23 @@ export const en: Dictionary = {
     submenu: "Open submenu",
   },
 
+  plain: {
+    toPlain: "Plain German",
+    toStandard: "Standard German",
+    toPlainShort: "Plain",
+    toStandardShort: "Standard",
+    onlyStandard:
+      "This text is only available in standard language. It is legally binding.",
+  },
+
   nav: {
     // "Homepage" rather than "Home", which machine translators read as a house.
     home: "Homepage",
     about: "About us",
     projects: "Projects",
     news: "News",
-    positions: "Thesis & internship positions",
-    positionsShort: "Thesis/internship",
+    positions: "Volunteering, internships & theses",
+    positionsShort: "Volunteering & positions",
     shop: "Shop",
     contact: "Contact",
     donate: "Donate",
@@ -65,8 +77,8 @@ export const en: Dictionary = {
     memberHint: "Fill in the membership form",
     meeting: "Join the online meeting",
     meetingHint: "Mondays at 17:00 and Thursdays at 18:00",
-    positions: "Open positions (unpaid)",
-    positionsHint: "Theses and internships",
+    positions: "Open tasks (unpaid)",
+    positionsHint: "Volunteering, internships and theses",
     donate: "Donate",
     donateHint: "100% goes to accessibility",
   },
@@ -119,6 +131,8 @@ export const en: Dictionary = {
   },
 
   flagship: {
+    videoDescription:
+      "Short sequence of shots: metal parts, wheels and cables in the workshop. A hand drills a hole. The team poses at CYBATHLON, a competition for assistive technology. Then the arena with its obstacles, the wheelchair backrest with the Autak logo, and pink T-shirts reading “Inclusion by Innovation”. The driver, wearing a helmet, smiles. Finally the wheelchair rolls on its star wheels.",
     eyebrow: "Our prototype",
     title: "A wheel that turns stairs into just another stretch of road",
     body: [
@@ -139,6 +153,15 @@ export const en: Dictionary = {
     title: "From the workshop and from the street",
     subtitle:
       "Pictures from Aachen: test drives, events and the people behind them.",
+    photos: {
+      teamCathedral: "The Autak team gathered in front of Aachen Cathedral.",
+      outdoorEvent: "Wheelchair users at an outdoor Autak event.",
+      workshop: "Working on the prototype in the workshop.",
+      lasertag: "Wheelchair laser tag in a darkened arena.",
+      booth: "Trade fair booth with the wheelchair prototype.",
+      cityStand: "Autak stand in Aachen city centre.",
+      teamOutdoors: "Group photo of the team outdoors.",
+    },
   },
 
   press: {
@@ -146,8 +169,8 @@ export const en: Dictionary = {
     title: "Autak on “Einfach genial”",
     body: "The MDR science programme visited our prototype and showed how the wheelchair takes stairs.",
     watch: "Watch the feature",
-    privacyNote:
-      "YouTube videos load only after you click. Short workshop clips start muted when they scroll into view.",
+    videoNote:
+      "“Watch on YouTube” takes you to YouTube. Short workshop clips have no sound and start when they scroll into view.",
     videoTitle: "MDR “Einfach genial” on the Autak wheelchair",
     citations: "More coverage",
   },
@@ -210,9 +233,16 @@ export const en: Dictionary = {
     messageLabel: "Message",
     submit: "Send message",
     hours: "Open meetings online and in person: Mondays at 17:00 and Thursdays at 18:00",
+    accessLabel: "Step-free access",
+    access: "The entrance and the toilet door are at ground level, with no steps.",
   },
 
   pages: {
+    sitemap: {
+      title: "Sitemap",
+      intro: "All pages of this website at a glance.",
+    },
+
     about: {
       eyebrow: "About us",
       title: "An interdisciplinary team from Aachen",
@@ -253,6 +283,7 @@ export const en: Dictionary = {
       gallery: "Gallery",
       nextProject: "Next project",
       contributeTitle: "You can contribute here",
+      participantsTitle: "Who is involved",
     },
 
     news: {
@@ -269,21 +300,47 @@ export const en: Dictionary = {
         product: "Product",
       },
       wheelHint: "The star wheel turns while you read.",
+      toProject: "Go to the project",
+    },
+
+    stories: {
+      kinds: {
+        reportage: "Report",
+        portrait: "Portrait",
+      },
+      reportagesTitle: "Reports",
+      reportagesIntro: "With photos from the workshop and our events.",
+      portraitsTitle: "Portraits",
+      portraitsIntro:
+        "Volunteers tell how they came to Autak and what they work on.",
+      readMore: "Read more",
+      portraitOf: "Portrait of",
+      backToNews: "Back to the news",
+      backToMembers: "Back to “For members”",
     },
 
     positions: {
-      eyebrow: "Thesis & internship positions",
+      eyebrow: "Volunteering, internships & theses",
       title: "Use your talent and gain new experience",
       intro:
         "Our team is constantly changing and depends on people like you. Bring in your experience and contribute to the independence of the people who use what we build.",
       openTitle: "Open positions (unpaid)",
       openIntro:
-        "Every position can be an internship, a thesis, or simply work in the association.",
+        "Every task can be volunteering, an internship or a thesis. The profile shows the time commitment, prior knowledge and contact person, and you can apply right there.",
       kinds: {
         thesis: "Thesis",
         internship: "Internship",
         both: "Thesis or internship",
+        volunteer: "Volunteering",
       },
+      effortLabel: "Time commitment",
+      periodLabel: "Period",
+      skillsLabel: "Prior knowledge",
+      contactLabel: "Contact person",
+      byArrangement: "By arrangement",
+      applyCta: "Profile & application",
+      backToList: "All open tasks",
+      profileTitle: "Profile",
       taskLabel: "What it involves",
       learnLabel: "What you will learn",
       fieldLabel: "Field",
@@ -294,6 +351,38 @@ export const en: Dictionary = {
       nothingTitle: "Nothing for you here?",
       nothingBody:
         "Come to our weekly meeting and find something. There is something to do for everyone.",
+    },
+
+    application: {
+      title: "Apply now",
+      intro:
+        "Tell us briefly who you are and why the task interests you. We will get back to you within two weeks.",
+      positionLabel: "Task",
+      nameLabel: "Name",
+      emailLabel: "Email",
+      phoneLabel: "Phone",
+      motivationLabel: "Why does this task interest you?",
+      motivationHint: "A few sentences are enough.",
+      cvLabel: "CV",
+      cvHint: "PDF or Word, 5 MB at most.",
+      privacyHint:
+        "We process your details to handle your application. You can read more in our",
+      privacyLink: "Privacy policy",
+      requiredHint: "Fields marked * are required.",
+      optional: "optional",
+      submit: "Send application",
+      errorSummary: "Please check your details:",
+      errors: {
+        name: "Please enter your name.",
+        email: "Please enter your email address.",
+        emailFormat: "Please enter a valid email address, for example name@example.com.",
+        motivation: "Please write briefly why the task interests you.",
+        cvType: "Please upload your CV as a PDF or Word file.",
+        cvSize: "The file is larger than 5 MB.",
+      },
+      notConnected:
+        "Note: sending is not set up yet. Until then, please apply by email to info@autak.org.",
+      sent: "Your details are complete. Sending is not set up yet: please email your application and CV to info@autak.org.",
     },
 
     shop: {
@@ -325,11 +414,14 @@ export const en: Dictionary = {
       privacy: "Privacy policy",
       statutes: "Statutes",
       contributions: "Schedule of contributions",
+      accessibility: "Accessibility statement",
       intro: {
         imprint: "Provider identification as required by German law.",
         privacy: "How we handle personal data.",
         statutes: "The statutes of Autak e.V.",
         contributions: "The schedule of contributions adopted by the general meeting.",
+        accessibility:
+          "How accessible this website is and how to report barriers to us.",
       },
       otherDocuments: "Other documents",
     },
@@ -387,7 +479,7 @@ export const en: Dictionary = {
         "Soldering, designing, programming, writing, and organizing are all skills that we not only need but can also teach.",
       meetingTitle: "Come to an open meeting",
       meetingBody:
-        "Open meetings in person and online every Monday at 17:00 and every Thursday at 18:00.\n\n No prior registration is required. Just drop by and join in!",
+        "Open meetings in person and online every Monday at 17:00 and every Thursday at 18:00.\n\nJust drop by and join in. If you sign up beforehand, we know you are coming and take time for you.",
       meetingCta: "Join the online meeting",
       meetingWhere: "Or drop by",
       videoTitle: "Events and workshops",
@@ -397,6 +489,44 @@ export const en: Dictionary = {
       projectsTitle: "Projects looking for people",
       projectsIntro:
         "If you can't find anything, why not stop by and start your own project?",
+      stepsTitle: "How to get started",
+      stepsIntro: "We support you from your first meeting to your first task of your own.",
+      steps: [
+        {
+          title: "Sign up for a team meeting",
+          body: "Sign up for a meeting below, online or in our club room.",
+        },
+        {
+          title: "Get to know us",
+          body: "At the meeting you get to know the team and our projects. Tell us what interests you.",
+        },
+        {
+          title: "Try it out",
+          body: "Spend a few weeks looking into a project, with no obligation.",
+        },
+        {
+          title: "First task with a mentor",
+          body: "You take on a small first task. An experienced member supports you as your mentor.",
+        },
+      ],
+      signupTitle: "Sign up for a team meeting",
+      signupIntro:
+        "The form opens your email program with a prepared sign-up to info@autak.org.",
+      signupNameLabel: "Name",
+      signupOptional: "optional",
+      signupDateLabel: "Which meeting?",
+      signupDates: {
+        monday: "Monday, 17:00",
+        thursday: "Thursday, 18:00",
+      },
+      signupModeLabel: "How will you join?",
+      signupModes: {
+        online: "Online",
+        onsite: "In person in the club room",
+      },
+      signupNoteLabel: "What are you interested in?",
+      signupSubmit: "Send sign-up",
+      signupSubject: "Sign-up for the team meeting",
       ctaTitle: "Ready to start?",
       ctaBody:
         "Becoming a member goes through the membership form. But feel free to stop by beforehand and get to know us.",

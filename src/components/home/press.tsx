@@ -63,7 +63,7 @@ export function Press({
             />
             <Frame className="mt-4 border-dashed" padded={false}>
               <p className="px-5 py-4 text-xs leading-relaxed text-ink-500">
-                {press.privacyNote}
+                {press.videoNote}
               </p>
             </Frame>
           </Reveal>

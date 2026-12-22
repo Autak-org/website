@@ -2,18 +2,56 @@
 
 import type { Dictionary } from "../de";
 import type { Locale } from "../../config";
+import { ar } from "./ar";
+import { da } from "./da";
+import { el } from "./el";
 import { es } from "./es";
+import { fi } from "./fi";
 import { fr } from "./fr";
+import { ha } from "./ha";
+import { hi } from "./hi";
+import { it } from "./it";
+import { ja } from "./ja";
+import { ko } from "./ko";
+import { ms } from "./ms";
 import { nl } from "./nl";
+import { pl } from "./pl";
+import { pt } from "./pt";
+import { ru } from "./ru";
+import { sv } from "./sv";
+import { ta } from "./ta";
+import { th } from "./th";
 import { tr } from "./tr";
+import { uk } from "./uk";
+import { zh } from "./zh";
+import { zh_hk } from "./zh-hk";
 
 /**
  * Barrel for the machine-translated dictionaries. Each entry is added by
  * `npm run translate`; locales missing here fall back to English.
  */
 export const generated: Partial<Record<Locale, Dictionary>> = {
+  ar,
+  da,
+  el,
   es,
+  fi,
   fr,
+  ha,
+  hi,
+  it,
+  ja,
+  ko,
+  ms,
   nl,
+  pl,
+  pt,
+  ru,
+  sv,
+  ta,
+  th,
   tr,
+  uk,
+  zh,
+  "zh-hk": zh_hk,
 };

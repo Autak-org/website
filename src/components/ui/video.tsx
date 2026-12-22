@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Play, Volume, VolumeOff } from "@/components/icons";
+import { Pause, Play } from "@/components/icons";
 import { cn } from "@/lib/cn";
 import type { VideoItem, VideoLabels } from "@/lib/videos";
 
@@ -23,13 +23,17 @@ function usePrefersReducedMotion() {
 function useInView(threshold = 0.4) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
+  const [seen, setSeen] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+        if (entry.isIntersecting) setSeen(true);
+      },
       { threshold, rootMargin: "0px 0px -8% 0px" },
     );
 
@@ -37,12 +41,13 @@ function useInView(threshold = 0.4) {
     return () => observer.disconnect();
   }, [threshold]);
 
-  return { ref, inView };
+  return { ref, inView, seen };
 }
 
 /**
- * Self-hosted clips play when scrolled into view (muted, looping).
- * YouTube stays click-to-play so embeds do not auto-start on scroll.
+ * Self-hosted clips play when scrolled into view, looping and always without
+ * sound; `description` says in words what they show (WCAG 1.2.1).
+ * YouTube videos are links: nothing is loaded from YouTube on our pages.
  */
 export function VideoThumb({
   video,
@@ -56,22 +61,16 @@ export function VideoThumb({
   ratio?: "16/9" | "4/3";
 }) {
   const reduceMotion = usePrefersReducedMotion();
-  const { ref, inView } = useInView();
+  const { ref, inView, seen } = useInView();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [fileActive, setFileActive] = useState(false);
-  const [youtubeActive, setYoutubeActive] = useState(false);
-  const [muted, setMuted] = useState(true);
+  // With reduced motion the visitor starts the clip by hand.
+  const [started, setStarted] = useState(false);
+  // Looping clips need a way to stop them (WCAG 2.2.2), not only on hover.
+  const [paused, setPaused] = useState(false);
 
   const isFile = Boolean(video.file);
-  const isYoutube = Boolean(video.youtube);
-
-  useEffect(() => {
-    if (!isFile || reduceMotion) return;
-    if (inView) setFileActive(true);
-  }, [inView, isFile, reduceMotion]);
-
-  const shouldPlayFile =
-    isFile && fileActive && (reduceMotion || inView);
+  const fileActive = started || (seen && !reduceMotion);
+  const shouldPlayFile = isFile && fileActive && !paused && inView;
 
   useEffect(() => {
     const element = videoRef.current;
@@ -84,11 +83,6 @@ export function VideoThumb({
 
     element.pause();
   }, [shouldPlayFile, isFile]);
-
-  const showYoutube = isYoutube && youtubeActive;
-  const showFile = isFile && fileActive;
-  const showPoster = !showYoutube && !showFile;
-  const needsPlayButton = isYoutube || (isFile && reduceMotion);
 
   return (
     <figure
@@ -104,54 +98,36 @@ export function VideoThumb({
           ratio === "16/9" ? "aspect-video" : "aspect-[4/3]",
         )}
       >
-        {showYoutube ? (
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0`}
-            title={video.title}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="absolute inset-0 h-full w-full"
-          />
-        ) : null}
-
-        {showFile ? (
+        {isFile && fileActive ? (
           <>
             <video
               ref={videoRef}
               src={video.file}
-              muted={reduceMotion ? false : muted}
-              loop={!reduceMotion}
-              controls={reduceMotion}
+              aria-label={video.title}
+              muted
+              loop
               playsInline
               preload="metadata"
               poster={video.poster}
               className="absolute inset-0 h-full w-full object-cover"
             />
-            {!reduceMotion ? (
-              <button
-                type="button"
-                onClick={() => setMuted((current) => !current)}
-                aria-label={muted ? labels.unmute : labels.mute}
-                className="absolute right-3 bottom-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-ink-950/55 text-white backdrop-blur-sm transition-colors hover:bg-ink-950/75"
-              >
-                {muted ? (
-                  <VolumeOff className="h-4 w-4" />
-                ) : (
-                  <Volume className="h-4 w-4" />
-                )}
-              </button>
-            ) : null}
+            <button
+              type="button"
+              onClick={() => setPaused((current) => !current)}
+              aria-label={`${paused ? labels.play : labels.pause}: ${video.title}`}
+              className="absolute right-3 bottom-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-ink-950/55 text-white backdrop-blur-sm transition-colors hover:bg-ink-950/75"
+            >
+              {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+            </button>
           </>
         ) : null}
 
-        {showPoster ? (
-          needsPlayButton ? (
+        {isFile && !fileActive ? (
+          reduceMotion ? (
             <button
               type="button"
-              onClick={() =>
-                isYoutube ? setYoutubeActive(true) : setFileActive(true)
-              }
-              className="group absolute inset-0 h-full w-full cursor-pointer"
+              onClick={() => setStarted(true)}
+              className="focus-inset group absolute inset-0 h-full w-full cursor-pointer"
             >
               <PosterImage video={video} />
               <PlayOverlay />
@@ -163,12 +139,31 @@ export function VideoThumb({
             <PosterImage video={video} />
           )
         ) : null}
+
+        {!isFile && video.youtube ? (
+          <a
+            href={`https://www.youtube.com/watch?v=${video.youtube}`}
+            className="focus-inset group absolute inset-0 block h-full w-full"
+          >
+            <PosterImage video={video} />
+            <PlayOverlay />
+            <span className="absolute bottom-3 left-3 rounded-full bg-ink-950/80 px-4 py-2 text-sm font-semibold text-white">
+              {labels.watchOnYoutube}
+              <span className="sr-only">: {video.title}</span>
+            </span>
+          </a>
+        ) : null}
       </div>
 
       <figcaption className="border-t border-ink-200 bg-white px-5 py-4">
         <p className="font-semibold text-ink-900">{video.title}</p>
         {video.meta ? (
           <p className="mt-1 text-sm text-ink-500">{video.meta}</p>
+        ) : null}
+        {video.description ? (
+          <p className="mt-2 text-sm leading-relaxed text-ink-600">
+            {video.description}
+          </p>
         ) : null}
       </figcaption>
     </figure>

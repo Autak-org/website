@@ -15,6 +15,9 @@ function negotiateLocale(request: NextRequest): string {
     .sort((a, b) => b.quality - a.quality);
 
   for (const { tag } of ranked) {
+    // Traditional Chinese (zh-HK, zh-TW, zh-Hant) gets the Hong Kong locale.
+    if (/^zh-(hk|mo|tw|hant)/.test(tag)) return "zh-hk";
+    if (isLocale(tag)) return tag;
     const base = tag.split("-")[0];
     if (isLocale(base)) return base;
   }

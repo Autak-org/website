@@ -27,7 +27,7 @@ export default async function ProjectsPage({ params }: LocaleParams) {
         title={pages.projects.title}
         intro={pages.projects.intro}
         image="/images/team-workshop.jpg"
-        imageAlt={dictionary.gallery.subtitle}
+        imageAlt=""
         breadcrumbs={[
           { label: nav.home, href: routes.home(locale) },
           { label: nav.projects },

@@ -1,14 +1,17 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Rule } from "@/components/ui/section";
 import { ArrowRight } from "@/components/icons";
 import { t } from "@/i18n/localized";
 import type { NewsItem } from "@/content/news";
-import type { Locale } from "@/i18n/config";
+import { projectBySlug } from "@/content/projects";
+import { routes } from "@/lib/routes";
+import { htmlLang, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/de";
 import { cn } from "@/lib/cn";
 
 export function formatDate(date: string, locale: Locale) {
-  return new Intl.DateTimeFormat(locale, {
+  return new Intl.DateTimeFormat(htmlLang[locale], {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -62,18 +65,56 @@ export function NewsCard({
 
         <p className="mt-4 leading-relaxed text-ink-600">{t(item.excerpt, locale)}</p>
 
-        {item.link ? (
-          <a
-            href={item.link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-brand-600 hover:text-brand-700"
-          >
-            {t(item.link.label, locale)}
-            <ArrowRight className="h-4 w-4 -rotate-45" />
-          </a>
-        ) : null}
+        <NewsLinks
+          item={item}
+          locale={locale}
+          dictionary={dictionary}
+          className="mt-auto pt-6"
+        />
       </div>
     </article>
+  );
+}
+
+/**
+ * The project a news item belongs to, plus its optional outbound link.
+ * Shared by the news cards and the news page.
+ */
+export function NewsLinks({
+  item,
+  locale,
+  dictionary,
+  className,
+}: {
+  item: NewsItem;
+  locale: Locale;
+  dictionary: Dictionary;
+  className?: string;
+}) {
+  const project = item.project ? projectBySlug(item.project) : undefined;
+  if (!project && !item.link) return null;
+
+  return (
+    <p className={cn("flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold", className)}>
+      {project ? (
+        <Link
+          href={routes.project(locale, project.slug)}
+          className="inline-flex min-h-6 items-center gap-2 text-brand-600 hover:text-brand-700"
+        >
+          {dictionary.pages.news.toProject}: {t(project.name, locale)}
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      ) : null}
+
+      {item.link ? (
+        <a
+          href={item.link.href}
+          className="inline-flex min-h-6 items-center gap-2 text-brand-600 hover:text-brand-700"
+        >
+          {t(item.link.label, locale)}
+          <ArrowRight className="h-4 w-4 -rotate-45" />
+        </a>
+      ) : null}
+    </p>
   );
 }

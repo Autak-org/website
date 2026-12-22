@@ -35,6 +35,7 @@ export function Flagship({
                 file: "/videos/autak_preview.mp4",
                 poster: "/images/wheelchair-prototype.jpg",
                 title: flagship.imageAlt,
+                description: flagship.videoDescription,
               }}
             />
           </Reveal>

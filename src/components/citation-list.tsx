@@ -94,8 +94,6 @@ function Row({
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
       className={cn(
         layout,
         "transition-colors",

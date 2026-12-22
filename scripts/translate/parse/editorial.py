@@ -10,6 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 
+from utils.locales import field_suffix
+
 # Brand / product terms that must survive machine translation.
 GLOSSARY = [
     "Autak",
@@ -112,7 +114,7 @@ def missing_targets(
     existing = {field.key for field in fields}
     needed: list[str] = []
     for locale in locales:
-        key = f"{base}_{locale}"
+        key = f"{base}_{field_suffix(locale)}"
         if force or key not in existing:
             needed.append(locale)
     return needed
@@ -163,7 +165,7 @@ def upsert_translations(
         if field.key == source_key:
             result.append(field)
             for locale, value in translations.items():
-                target_key = f"{base}_{locale}"
+                target_key = f"{base}_{field_suffix(locale)}"
                 multiline = "\n" in value
                 result.append(
                     Field(key=target_key, value=value, multiline=multiline)
@@ -177,7 +179,7 @@ def upsert_translations(
         # Also drop keys we are about to rewrite if they appeared out of order
         skip = False
         for locale in translations:
-            if field.key == f"{base}_{locale}":
+            if field.key == f"{base}_{field_suffix(locale)}":
                 skip = True
                 break
         if skip:

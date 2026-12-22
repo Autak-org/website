@@ -5,8 +5,8 @@ import type { Dictionary } from "../de";
 
 export const tr: Dictionary = {
   "meta": {
-    "title": "Autak e.V. — İnovasyona Katılım",
-    "description": "Autak e.V. merdiven çıkan bir tekerlekli sandalye, erişilebilir bir yazılım ve katılım farkındalığı oluşturur."
+    "title": "Autak e.V. — Yeniliğe Katılım",
+    "description": "Autak e.V., merdiven çıkan bir tekerlekli sandalye, erişilebilir bir yazılım ve katılım farkındalığı oluşturuyor."
   },
   "a11y": {
     "skipToContent": "İçeriğe atla",
@@ -17,8 +17,11 @@ export const tr: Dictionary = {
     "footerNav": "Alt bilgide gezinme",
     "externalLink": "yeni bir sekmede açılır",
     "playVideo": "Videoyu oynat",
-    "muteVideo": "Videonun sesini kapat",
-    "unmuteVideo": "Videonun sesini aç",
+    "pauseVideo": "Videoyu duraklat",
+    "watchOnYoutube": "YouTube'da izle",
+    "documentText": "PDF dosyasının içeriğini metin olarak okuyun",
+    "pauseGallery": "Kaydırmayı duraklat",
+    "playGallery": "Kaydırmaya devam et",
     "carousel": "Resim galerisi",
     "previousSlide": "Önceki resim",
     "nextSlide": "Sonraki resim",
@@ -26,13 +29,20 @@ export const tr: Dictionary = {
     "breadcrumb": "Ekmek kırıntısı",
     "submenu": "Alt menüyü aç"
   },
+  "plain": {
+    "toPlain": "Sade Almanca",
+    "toStandard": "Standart Almanca",
+    "toPlainShort": "Ova",
+    "toStandardShort": "Standart",
+    "onlyStandard": "Bu metin yalnızca standart dilde mevcuttur. Yasal olarak bağlayıcıdır."
+  },
   "nav": {
     "home": "Ana sayfa",
     "about": "Hakkımızda",
     "projects": "Projeler",
     "news": "Haberler",
-    "positions": "Tez ve staj pozisyonları",
-    "positionsShort": "Tez/staj",
+    "positions": "Gönüllülük, stajlar ve tezler",
+    "positionsShort": "Gönüllülük ve pozisyonlar",
     "shop": "Mağaza",
     "contact": "Temas etmek",
     "donate": "Bağış yapmak",
@@ -62,8 +72,8 @@ export const tr: Dictionary = {
     "memberHint": "Üyelik formunu doldurun",
     "meeting": "Çevrimiçi toplantıya katılın",
     "meetingHint": "Pazartesi 17:00 ve Perşembe 18:00",
-    "positions": "Açık pozisyonlar (ücretlendirmesi yok)",
-    "positionsHint": "Tezler ve stajlar",
+    "positions": "Açık görevler (ücretsiz)",
+    "positionsHint": "Gönüllülük, stajlar ve tezler",
     "donate": "Bağış yapmak",
     "donateHint": "%100 erişilebilirliğe gidiyor"
   },
@@ -74,7 +84,7 @@ export const tr: Dictionary = {
     "primary": "Projeleri keşfedin",
     "secondary": "Derneği destekleyin",
     "scroll": "Okumaya devam edin",
-    "imageAlt": "Aachen Katedrali'nin önündeki Katschhof meydanında tekerlekli sandalyenin yanında gülümseyen pembe dernek tişörtlü iki Autak üyesi."
+    "imageAlt": "Pembe dernek tişörtleri giymiş iki Autak üyesi, Aachen Katedrali'nin önündeki Katschhof meydanında tekerlekli sandalyenin yanında gülümsüyor."
   },
   "mission": {
     "eyebrow": "Misyonumuz",
@@ -84,7 +94,7 @@ export const tr: Dictionary = {
       "Autak, belirli ihtiyaçları olan insanlar için hayatı biraz daha kolaylaştırmak için çalışan, kar amacı gütmeyen bir dernektir. Bizler çok farklı alanlardan öğrencileriz ve kimseyi geride bırakmayan bir hareketlilik inşa ediyoruz.",
       "Sizin yardımınızla dünya çapında 140 milyondan fazla tekerlekli sandalye kullanıcısını bilinçlendirebilir ve geliştirdiklerimizle onları destekleyebiliriz. Kârın %100'ü geliştirmeye geri dönüyor."
     ],
-    "imageAlt": "İki Autak üyesi, donanım, yazılım ve farkındalığın üç sütununu içeren \"İnovasyon Yoluyla Katılım\" yazılı bir pankartın yanında."
+    "imageAlt": "İki Autak üyesi, donanım, yazılım ve farkındalığın üç sütununu içeren \"İnovasyon Yoluyla Katılım\" yazan bir rulo pankartın yanında."
   },
   "pillars": {
     "eyebrow": "Üç sütun",
@@ -109,6 +119,7 @@ export const tr: Dictionary = {
     }
   },
   "flagship": {
+    "videoDescription": "Kısa çekim dizisi: atölyedeki metal parçalar, tekerlekler ve kablolar. Bir el bir delik açıyor. Ekip, yardımcı teknoloji yarışması olan CYBATHLON 'de poz veriyor. Ardından engelleriyle arena, Autak logolu tekerlekli sandalye arkalığı ve \"İnovasyon Yoluyla Katılım\" yazan pembe tişörtler. Kask takan sürücü gülümsüyor. Sonunda tekerlekli sandalye yıldız tekerlekleri üzerinde yuvarlanıyor.",
     "eyebrow": "Prototipimiz",
     "title": "Merdivenleri başka bir yol parçasına dönüştüren tekerlek",
     "body": [
@@ -125,21 +136,30 @@ export const tr: Dictionary = {
   "gallery": {
     "eyebrow": "Bakışlar",
     "title": "Atölyeden ve sokaktan",
-    "subtitle": "Aachen'den resimler: test sürüşleri, etkinlikler ve bunların arkasındaki insanlar."
+    "subtitle": "Aachen 'den resimler: test sürüşleri, etkinlikler ve bunların arkasındaki insanlar.",
+    "photos": {
+      "teamCathedral": "Autak ekibi Aachen Katedrali önünde toplandı.",
+      "outdoorEvent": "Açık hava Autak etkinliğinde tekerlekli sandalye kullanıcıları.",
+      "workshop": "Atölyede prototip üzerinde çalışıyoruz.",
+      "lasertag": "Karanlık bir arenada tekerlekli sandalye lazer etiketi.",
+      "booth": "Tekerlekli sandalye prototipinin bulunduğu ticaret fuarı standı.",
+      "cityStand": "Autak, Aachen şehir merkezinde duruyor.",
+      "teamOutdoors": "Takımın açık havada grup fotoğrafı."
+    }
   },
   "press": {
     "eyebrow": "Basmak",
-    "title": "Autak “Einfach güler yüzlü” üzerine",
+    "title": "Autak \" Einfach genial \" üzerinde",
     "body": "MDR bilim programı prototipimizi ziyaret etti ve tekerlekli sandalyenin merdivenleri nasıl çıktığını gösterdi.",
     "watch": "Özelliği izleyin",
-    "privacyNote": "YouTube videoları yalnızca tıkladıktan sonra yüklenir. Kısa atölye klipleri görünüme kaydırıldığında sessize alınır.",
-    "videoTitle": "Autak tekerlekli sandalyede MDR “Einfach güler yüzlü”",
+    "videoNote": "“YouTube'da İzle” sizi YouTube'a götürür. Kısa atölye kliplerinin sesi yoktur ve görünüme kaydırıldığında başlarlar.",
+    "videoTitle": "MDR Autak tekerlekli sandalyede “ Einfach genial ”",
     "citations": "Daha fazla kapsam"
   },
   "projects": {
     "eyebrow": "Projeler",
     "title": "Ne üzerinde çalışıyoruz?",
-    "subtitle": "Mekanikten uygulamaya kadar her proje Aachen'deki ekibimizle başlar."
+    "subtitle": "Mekanikten uygulamaya kadar her proje Aachen 'deki ekibimizle başlar."
   },
   "partners": {
     "eyebrow": "Destekçiler",
@@ -157,8 +177,7 @@ export const tr: Dictionary = {
       },
       "meeting": {
         "title": "Çevrimiçi toplantı",
-        "body": "Kişisel ve çevrimiçi açık hibrit toplantılar: Pazartesi 17:00 ve Perşembe 18:15. Sadece uğrayın.",
-
+        "body": "Açık hibrit toplantılar, şahsen ve çevrimiçi olarak: Pazartesi 17:00 ve Perşembe 18:15. Sadece uğrayın.",
         "cta": "Çevrimiçi toplantıya katılın"
       },
       "donate": {
@@ -178,20 +197,26 @@ export const tr: Dictionary = {
     "addressLabel": "Kulüp odası: Pazartesi günü saat 17:00 ve Perşembe günü saat 18:00'de açık toplantılar",
     "directions": "Haritada görüntüle",
     "imageAlt": "Aachen Katedrali'nin önünde pembe dernek tişörtü giyen bir Autak üyesi.",
-    "teamImageAlt": "Autak ekibi kulüp odasında: Fabrika duvarının önündeki kanepelerde oturan sekiz üyeden biri tekerlekli sandalye kullanıcısı.",
+    "teamImageAlt": "Kulüp odasındaki Autak ekibi: sekiz üye fabrika duvarının önündeki kanepelerde oturuyor, içlerinden biri tekerlekli sandalye kullanıcısı.",
     "formTitle": "Bir mesaj yaz",
     "formIntro": "Form, e-posta istemcinizi info@autak.org için hazırlanmış bir mesajla açar.",
     "nameLabel": "İsim",
     "subjectLabel": "Ders",
     "messageLabel": "Mesaj",
     "submit": "Mesaj gönder",
-    "hours": "Çevrimiçi ve yüz yüze açık toplantılar: Pazartesi 17:00 ve Perşembe 18:00"
+    "hours": "Çevrimiçi ve yüz yüze açık toplantılar: Pazartesi 17:00 ve Perşembe 18:00",
+    "accessLabel": "Adımsız erişim",
+    "access": "Giriş ve tuvalet kapısı zemin seviyesinde olup basamaksızdır."
   },
   "pages": {
+    "sitemap": {
+      "title": "Site haritası",
+      "intro": "Bir bakışta bu web sitesinin tüm sayfaları."
+    },
     "about": {
       "eyebrow": "Hakkımızda",
-      "title": "Aachen'den disiplinler arası bir ekip",
-      "intro": "RWTH ve FH Aachen'den öğrenciler ve erişilebilirlik konusunda birlikte çalışan profesyoneller.",
+      "title": "Aachen 'den disiplinler arası bir ekip",
+      "intro": "RWTH ve FH Aachen öğrencileri ve erişilebilirlik konusunda birlikte çalışan profesyoneller.",
       "groups": {
         "team": {
           "title": "Ekibimiz",
@@ -199,7 +224,7 @@ export const tr: Dictionary = {
         },
         "alumni": {
           "title": "Mezunlar",
-          "body": "Autak'ı şekillendirdiler ve yollarına devam ettiler ve bugün arabayı süren şeylerin çoğu onların ellerinden geldi."
+          "body": "Autak 'yi şekillendirdiler ve yollarına devam ettiler; bugün arabayı süren şeylerin çoğu onların ellerinden geldi."
         },
         "supporters": {
           "title": "Destekçiler",
@@ -222,11 +247,12 @@ export const tr: Dictionary = {
       "videos": "Videolar",
       "gallery": "Galeri",
       "nextProject": "Sonraki proje",
-      "contributeTitle": "Buradan katkıda bulunabilirsiniz"
+      "contributeTitle": "Buradan katkıda bulunabilirsiniz",
+      "participantsTitle": "Kim dahil"
     },
     "news": {
       "eyebrow": "Haberler",
-      "title": "Autak'ta neler oluyor",
+      "title": "Autak 'de neler oluyor",
       "intro": "Prototipler, etkinlikler, basın ve insanlar",
       "categories": {
         "all": "Tüm",
@@ -236,19 +262,43 @@ export const tr: Dictionary = {
         "team": "Takım",
         "product": "Ürün"
       },
-      "wheelHint": "Siz okurken yıldız çarkı döner."
+      "wheelHint": "Siz okurken yıldız çarkı döner.",
+      "toProject": "Projeye git"
+    },
+    "stories": {
+      "kinds": {
+        "reportage": "Rapor",
+        "portrait": "Portre"
+      },
+      "reportagesTitle": "Raporlar",
+      "reportagesIntro": "Çalıştay ve etkinliklerimizden fotoğraflarla.",
+      "portraitsTitle": "Portreler",
+      "portraitsIntro": "Gönüllüler Autak 'ye nasıl geldiklerini ve ne üzerinde çalıştıklarını anlatıyor.",
+      "readMore": "Devamını oku",
+      "portraitOf": "Portresi",
+      "backToNews": "Haberlere geri dön",
+      "backToMembers": "“Üyeler için” sayfasına geri dön"
     },
     "positions": {
-      "eyebrow": "Tez ve staj pozisyonları",
+      "eyebrow": "Gönüllülük, stajlar ve tezler",
       "title": "Yeteneğinizi kullanın ve yeni deneyimler kazanın",
       "intro": "Ekibimiz sürekli değişiyor ve sizin gibi insanlara güveniyor. Deneyiminizi getirin ve ürettiklerimizi kullanan insanların bağımsızlığına katkıda bulunun.",
-      "openTitle": "Açık pozisyonlar (ücretlendirmesi yok)",
-      "openIntro": "Her pozisyon staj, tez veya sadece dernekte çalışmak olabilir.",
+      "openTitle": "Açık pozisyonlar (ücretsiz)",
+      "openIntro": "Her görev gönüllülük, staj veya tez olabilir. Profilde zaman taahhüdü, ön bilgi ve iletişim kurulacak kişi gösterilir; hemen başvuruda bulunabilirsiniz.",
       "kinds": {
         "thesis": "Tez",
         "internship": "Staj",
-        "both": "Tez veya staj"
+        "both": "Tez veya staj",
+        "volunteer": "Gönüllülük"
       },
+      "effortLabel": "Zaman taahhüdü",
+      "periodLabel": "Dönem",
+      "skillsLabel": "Ön bilgi",
+      "contactLabel": "İlgili kişi",
+      "byArrangement": "Düzenlemeye göre",
+      "applyCta": "Profil ve başvuru",
+      "backToList": "Tüm açık görevler",
+      "profileTitle": "Profil",
       "taskLabel": "Neleri içerir?",
       "learnLabel": "Ne öğreneceksin",
       "fieldLabel": "Alan",
@@ -257,6 +307,34 @@ export const tr: Dictionary = {
       "proposalCta": "Teklifi indirin (PDF)",
       "nothingTitle": "Burada sana göre bir şey yok mu?",
       "nothingBody": "Haftalık toplantımıza gelin ve bir şeyler bulun. Herkes için yapacak bir şey var."
+    },
+    "application": {
+      "title": "Şimdi başvur",
+      "intro": "Bize kısaca kim olduğunuzu ve görevin sizi neden ilgilendirdiğini anlatın. İki hafta içinde size geri döneceğiz.",
+      "positionLabel": "Görev",
+      "nameLabel": "İsim",
+      "emailLabel": "E-posta",
+      "phoneLabel": "Telefon",
+      "motivationLabel": "Bu görev neden ilginizi çekiyor?",
+      "motivationHint": "Birkaç cümle yeterli.",
+      "cvLabel": "Özgeçmiş",
+      "cvHint": "PDF veya Word, en fazla 5 MB.",
+      "privacyHint": "Başvurunuzu işleme koymak için bilgilerinizi işleriz. Daha fazlasını sitemizde okuyabilirsiniz",
+      "privacyLink": "Gizlilik politikası",
+      "requiredHint": "* işaretli alanların doldurulması zorunludur.",
+      "optional": "isteğe bağlı",
+      "submit": "Başvuruyu gönder",
+      "errorSummary": "Lütfen bilgilerinizi kontrol edin:",
+      "errors": {
+        "name": "Lütfen isminizi giriniz.",
+        "email": "Lütfen e-posta adresinizi girin.",
+        "emailFormat": "Lütfen geçerli bir e-posta adresi girin; örneğin ad@example.com.",
+        "motivation": "Lütfen görevin sizi neden ilgilendirdiğini kısaca yazın.",
+        "cvType": "Lütfen CV'nizi PDF veya Word dosyası olarak yükleyiniz.",
+        "cvSize": "Dosya 5 MB'tan büyük."
+      },
+      "notConnected": "Not: gönderme henüz ayarlanmadı. O zamana kadar lütfen info@autak.org adresine e-posta ile başvurunuz.",
+      "sent": "Bilgileriniz tamamlandı. Gönderim henüz ayarlanmadı: lütfen başvurunuzu ve CV'nizi info@autak.org adresine e-postayla gönderin."
     },
     "shop": {
       "eyebrow": "Mağaza",
@@ -282,11 +360,13 @@ export const tr: Dictionary = {
       "privacy": "Gizlilik politikası",
       "statutes": "Tüzük",
       "contributions": "Katkı takvimi",
+      "accessibility": "Erişilebilirlik bildirimi",
       "intro": {
         "imprint": "Alman yasalarının gerektirdiği şekilde sağlayıcının kimliği.",
         "privacy": "Kişisel verileri nasıl ele alıyoruz.",
-        "statutes": "Autak e.V.'nin tüzüğü",
-        "contributions": "Genel kurul tarafından kabul edilen katkı takvimi."
+        "statutes": "Autak e.V. 'nin tüzüğü",
+        "contributions": "Genel kurul tarafından kabul edilen katkı takvimi.",
+        "accessibility": "Bu web sitesinin ne kadar erişilebilir olduğu ve engelleri bize nasıl bildireceğiniz."
       },
       "otherDocuments": "Diğer belgeler"
     },
@@ -295,12 +375,11 @@ export const tr: Dictionary = {
       "title": "Autak ile çalışmaktan neler beklenebilir?",
       "intro": "Sponsorluklara ve ortaklıklara güveniyoruz. Karşılığında, tüm fonları ve malları doğrudan yüksek kaliteli ürünler yaratmak için çalışmalarımıza aktarıyoruz. Her yardım eli memnuniyetle karşılanır, bu nedenle sponsorlarımızın kim olduğunu vurgulamaya özen gösteriyoruz.",
       "pressTitle": "halka açık",
-      "pressIntro": "Çalışmamızın kapsandığı yerler: bilim programlarından inovasyon planlarına.",
+      "pressIntro": "Çalışmalarımız halihazırda bölgesel yayınlardan inovasyon programlarına kadar çeşitli raporlarda yer alıyor. Genel olarak sponsorlarımızı kamuoyuna tanıtmaya çalışıyoruz.",
       "videoTitle": "Ne üzerinde çalıştığımızı görün",
       "videoIntro": "Broşür yerine: atölyeden, test sürüşlerinden ve etkinliklerden görüntüler.",
       "capabilitiesTitle": "Konum ve yetenekler",
-      "capabilitiesIntro": "Aachen'de yanımızda getireceklerimiz.",
-
+      "capabilitiesIntro": "Aachen 'de yanımızda getirdiklerimiz.",
       "financeTitle": "Para nereye gidiyor",
       "financeIntro": "Kâr amacı gütmeyen bir kuruluş olarak tüm fonların tüzüğümüze uygun şekilde harcanması gerekir. Spesifik olarak bu, belirli bir amaç için ayrılmamış fonların bile ekiplerimizin gelişimini desteklemek için kullanıldığı anlamına gelir. Daha fazla bilgi için lütfen tüzüğümüzü okuyun.",
       "finance": [
@@ -314,7 +393,7 @@ export const tr: Dictionary = {
         }
       ],
       "ctaTitle": "Birlikte çalışmayı konuşalım",
-      "ctaBody": "Ayni bir bağış mı, üretim kapasitesi mi, finansman mı yoksa ortak proje mi? Aklınızdan geçenleri bize kısaca anlatın."
+      "ctaBody": "Ayni bağış, üretim kapasitesi, finansman veya ortak proje: öneri ve fikirlerinize açığız."
     },
     "users": {
       "eyebrow": "Kullanıcılar için",
@@ -324,7 +403,6 @@ export const tr: Dictionary = {
       "projectsIntro": "Üzerinde çalıştığımız veya halihazırda üzerinde çalıştığımız şey.",
       "videoTitle": "Kullanılan ürünler",
       "videoIntro": "Güncel modeller ve prototiplerimizin fotoğrafları.",
-
       "ctaTitle": "Geri bildirim en önemli bileşendir",
       "ctaBody": "Sizin de hayatınızı nasıl kolaylaştırabileceğimize dair harika bir fikriniz var mı? Bize yazın."
     },
@@ -332,9 +410,8 @@ export const tr: Dictionary = {
       "eyebrow": "Üyeler için",
       "title": "Pazartesi 17:00 ve Perşembe 18:00",
       "intro": "Lehimleme, tasarlama, programlama, yazma ve organize etme, yalnızca ihtiyacımız olan değil aynı zamanda öğretebileceğimiz becerilerdir.",
-
       "meetingTitle": "Açık toplantıya gelin",
-      "meetingBody": "Her Pazartesi saat 17:00 ve Perşembe saat 18:00'de yüz yüze ve çevrimiçi olarak açık toplantılar.\n\n Önceden kayıt yapılmasına gerek yoktur. Sadece uğrayın ve katılın!",
+      "meetingBody": "Her Pazartesi saat 17:00 ve Perşembe saat 18:00'de yüz yüze ve çevrimiçi olarak açık toplantılar.\n\nSadece uğrayın ve katılın. Önceden kayıt olursanız geleceğinizi biliyoruz ve kendinize zaman ayırıyorsunuz.",
       "meetingCta": "Çevrimiçi toplantıya katılın",
       "meetingWhere": "Veya uğrayın",
       "videoTitle": "Etkinlikler ve atölyeler",
@@ -342,9 +419,44 @@ export const tr: Dictionary = {
       "voicesTitle": "Ekipten sesler",
       "voicesIntro": "Üyeler bizimle nasıl başladı?",
       "projectsTitle": "İnsanları arayan projeler",
-      "projectsIntro": "Her proje şu anda tam olarak hangi işin beklediğini söylüyor.",
-      "positionsTitle": "Açık tezler ve stajlar",
-      "positionsIntro": "Resmi olarak denetlenir, konusu açık: Çalışmanız rafta değil prototipte biter.",
+      "projectsIntro": "Hiçbir şey bulamazsanız neden uğrayıp kendi projenizi başlatmıyorsunuz?",
+      "stepsTitle": "Nasıl başlanır?",
+      "stepsIntro": "İlk toplantınızdan ilk görevinize kadar sizi destekliyoruz.",
+      "steps": [
+        {
+          "title": "Ekip toplantısına kaydolun",
+          "body": "Aşağıda, çevrimiçi olarak veya kulüp odamızda bir toplantıya kaydolun."
+        },
+        {
+          "title": "Bizi tanıyın",
+          "body": "Toplantıda ekibi ve projelerimizi tanıyacaksınız. Bize ilginizi çeken şeyleri söyleyin."
+        },
+        {
+          "title": "Deneyin",
+          "body": "Hiçbir zorunluluk olmadan bir projeyi incelemek için birkaç hafta geçirin."
+        },
+        {
+          "title": "Bir mentorla ilk görev",
+          "body": "Küçük bir ilk görevi üstleniyorsunuz. Deneyimli bir üye, mentorunuz olarak sizi destekler."
+        }
+      ],
+      "signupTitle": "Ekip toplantısına kaydolun",
+      "signupIntro": "Form, e-posta programınızı info@autak.org adresine önceden hazırlanmış bir kayıtla açar.",
+      "signupNameLabel": "İsim",
+      "signupOptional": "isteğe bağlı",
+      "signupDateLabel": "Hangi toplantı?",
+      "signupDates": {
+        "monday": "Pazartesi, 17:00",
+        "thursday": "Perşembe, 18:00"
+      },
+      "signupModeLabel": "Nasıl katılacaksınız?",
+      "signupModes": {
+        "online": "Çevrimiçi",
+        "onsite": "Kulüp odasında bizzat"
+      },
+      "signupNoteLabel": "Neyle ilgileniyorsunuz?",
+      "signupSubmit": "Kayıt gönder",
+      "signupSubject": "Ekip toplantısına kaydolun",
       "ctaTitle": "Başlamaya hazır mısınız?",
       "ctaBody": "Üye olmak üyelik formundan geçer. Ancak önceden uğrayıp bizi tanımaktan çekinmeyin."
     }

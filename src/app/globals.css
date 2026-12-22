@@ -3,7 +3,7 @@
 
 @theme {
   /* Brand magenta. 500 is the historic Autak pink and is reserved for large
-     type, buttons and accents; 600 is the smallest shade that clears WCAG AA
+     type and accents; 600 is the smallest shade that clears WCAG AA
      (5.69:1) for body text on white. */
   --color-brand-50: #fff0f5;
   --color-brand-100: #ffe0eb;
@@ -22,7 +22,8 @@
   --color-ink-200: #e2e2e2;
   --color-ink-300: #c9c9c9;
   --color-ink-400: #9e9e9e;
-  --color-ink-500: #767676;
+  /* Darker than the classic #767676 so it also passes AA on ink-50 / brand-50. */
+  --color-ink-500: #6b6b6b;
   --color-ink-600: #5c5c5c;
   --color-ink-700: #4d4d4d;
   --color-ink-800: #333333;
@@ -54,6 +55,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keeps focused elements and anchor targets clear of the fixed header
+       (WCAG 2.4.11 Focus Not Obscured). */
+    scroll-padding-top: calc(var(--spacing-header) + 1rem);
     -webkit-text-size-adjust: 100%;
     overflow-x: clip;
   }
@@ -73,15 +77,16 @@
   }
 
   /* A focus ring that is part of the design rather than an afterthought.
-     Deliberately high contrast: this site has to be exemplary. */
+     Deliberately high contrast: this site has to be exemplary. The white
+     inner ring is added at the end of this file. */
   :focus-visible {
-    outline: 3px solid var(--color-brand-500);
+    outline: 3px solid var(--color-brand-600);
     outline-offset: 3px;
     border-radius: 2px;
   }
 
   ::selection {
-    background-color: var(--color-brand-500);
+    background-color: var(--color-brand-600);
     color: #ffffff;
   }
 
@@ -89,9 +94,28 @@
   h2,
   h3,
   h4 {
-    overflow-wrap: break-word;
+    /* Long words must fit a 320px wide screen (WCAG 1.4.10). `anywhere` also
+       lets grid and flex items shrink; hyphens are used where the browser knows
+       the language. */
+    overflow-wrap: anywhere;
     text-wrap: balance;
     letter-spacing: -0.02em;
+  }
+
+  p,
+  li,
+  figcaption {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 40rem) {
+    h1,
+    h2,
+    h3,
+    h4 {
+      hyphens: auto;
+      hyphenate-limit-chars: 12 5 5;
+    }
   }
 
   p {
@@ -100,6 +124,25 @@
 }
 
 @layer components {
+  /* For links that fill a container with hidden overflow (cards, menus, video
+     posters): the ring is drawn inside, otherwise it would be cut off. */
+  .focus-inset {
+    position: relative;
+  }
+
+  .focus-inset:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .focus-inset:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 3px solid #ffffff;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
   /* Long-form copy coming from the legacy snapshot and the legal pages. */
   .prose-legal {
     max-width: 68ch;
@@ -111,6 +154,22 @@
     white-space: pre-line;
   }
 
+  .prose-legal ul {
+    margin-top: 1.25rem;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+  }
+
+  .prose-legal li {
+    margin-top: 0.75rem;
+    line-height: 1.75;
+  }
+
+  .prose-legal li::marker {
+    color: var(--color-brand-600);
+  }
+
+  .prose-legal h2,
   .prose-legal h3 {
     margin-top: 2.5rem;
     font-size: 1.125rem;
@@ -118,6 +177,7 @@
     color: var(--color-ink-900);
   }
 
+  .prose-legal h2 + p,
   .prose-legal h3 + p {
     margin-top: 0.75rem;
   }
@@ -162,9 +222,27 @@
   }
 }
 
+/* Arrows point the way you read: left on right-to-left pages (Arabic).
+   `scale` is its own property, so Tailwind's translate/rotate still apply. */
+[dir="rtl"] [data-flip-rtl] {
+  scale: -1 1;
+}
+
+/* On right-to-left pages the queue continues to the left, so it moves right. */
+[dir="rtl"] .gallery-marquee {
+  animation-name: gallery-marquee-rtl;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .gallery-marquee {
+  .gallery-marquee,
+  [dir="rtl"] .gallery-marquee {
     animation: none;
+  }
+}
+
+@keyframes gallery-marquee-rtl {
+  to {
+    transform: translateX(50%);
   }
 }
 
@@ -193,4 +271,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* White ring inside the pink one. Together they stay visible on white, pink,
+   black and on top of images or video (WCAG 1.4.11). Outside the layers, so
+   that shadow utilities on buttons cannot replace it. */
+:focus-visible:not(.focus-inset) {
+  box-shadow: 0 0 0 3px #ffffff;
 }

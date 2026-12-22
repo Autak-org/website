@@ -8,13 +8,24 @@ import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
 import { routes } from "@/lib/routes";
 import {
-  locales,
+  defaultLocale,
+  htmlLang,
+  languageLocales,
   localeNames,
   machineTranslated,
+  plainLocale,
   type Locale,
 } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/de";
-import { ArrowRight, Check, Chevron, Close, Globe, Menu } from "@/components/icons";
+import {
+  ArrowRight,
+  Check,
+  Chevron,
+  Close,
+  Globe,
+  Menu,
+  PlainText,
+} from "@/components/icons";
 
 export type ProjectNavItem = {
   slug: string;
@@ -210,6 +221,13 @@ export function SiteHeader({ locale, dictionary, projectNav }: Props) {
           </nav>
 
           <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
+            <PlainToggle
+              locale={locale}
+              solid={solid}
+              labels={dictionary.plain}
+              className="inline-flex"
+            />
+
             <LocaleMenu
               locale={locale}
               solid={solid}
@@ -220,6 +238,7 @@ export function SiteHeader({ locale, dictionary, projectNav }: Props) {
               label={join.label}
               items={joinLinks}
               solid={solid}
+              active={joinLinks.some((link) => !link.external && isActive(link.href))}
               variant="cta"
               align="end"
               className="hidden sm:block"
@@ -260,7 +279,13 @@ export function SiteHeader({ locale, dictionary, projectNav }: Props) {
                     <Link
                       href={link.href}
                       onClick={close}
-                      className="flex min-h-12 items-center py-3.5 text-xl font-semibold text-ink-900 transition-colors hover:text-brand-600"
+                      aria-current={isActive(link.href) ? "page" : undefined}
+                      className={cn(
+                        "flex min-h-12 items-center py-3.5 text-xl font-semibold transition-colors hover:text-brand-600",
+                        isActive(link.href)
+                          ? "text-brand-600 underline decoration-2 underline-offset-8"
+                          : "text-ink-900",
+                      )}
                     >
                       {link.label}
                     </Link>
@@ -300,6 +325,8 @@ function NavItem({
       aria-current={active ? "page" : undefined}
       className={cn(
         "rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors",
+        // Not only colour marks the current page (WCAG 1.4.1).
+        active && "underline decoration-2 underline-offset-8",
         solid
           ? active
             ? "text-brand-600"
@@ -337,6 +364,7 @@ function Dropdown({
 }) {
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const id = useId();
 
   useEffect(() => {
@@ -346,7 +374,12 @@ function Dropdown({
       if (!wrapperRef.current?.contains(event.target as Node)) setOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      // Focus goes back to the button instead of getting lost (WCAG 2.4.3).
+      if (wrapperRef.current?.contains(document.activeElement)) {
+        buttonRef.current?.focus();
+      }
+      setOpen(false);
     };
 
     document.addEventListener("pointerdown", onPointerDown);
@@ -365,16 +398,27 @@ function Dropdown({
       className={cn("relative", className)}
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
+      // Tabbing past the last entry closes the menu, so it never covers
+      // the element that has focus next (WCAG 2.4.11).
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setOpen(false);
+        }
+      }}
     >
       <button
+        ref={buttonRef}
         type="button"
         aria-expanded={open}
         aria-controls={id}
+        // The current page is one of this menu's entries.
+        aria-current={active ? "true" : undefined}
         onClick={() => setOpen((value) => !value)}
         className={cn(
           "inline-flex items-center gap-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors",
+          active && "underline decoration-2 underline-offset-8",
           cta
-            ? "bg-brand-500 px-5 py-2.5 text-white shadow-[0_10px_30px_-8px_rgba(255,0,102,0.55)] hover:bg-brand-600"
+            ? "bg-brand-600 px-5 py-2.5 text-white shadow-[0_10px_30px_-8px_rgba(255,0,102,0.55)] hover:bg-brand-700"
             : cn(
                 "px-3 py-2 font-medium",
                 solid
@@ -404,7 +448,7 @@ function Dropdown({
             align === "end" ? "right-0" : "left-0",
           )}
         >
-          <ul className="overflow-hidden rounded-2xl border border-ink-200 bg-white py-2 shadow-xl">
+          <ul className="max-h-[min(70vh,32rem)] overflow-y-auto overscroll-contain rounded-2xl border border-ink-200 bg-white py-2 shadow-xl">
             {items.map((item) => (
               <li key={item.href}>
                 <MenuLink item={item} onNavigate={() => setOpen(false)} />
@@ -424,12 +468,20 @@ function MenuLink({
   item: NavLink;
   onNavigate: () => void;
 }) {
+  const pathname = usePathname();
+  const current = !item.external && pathname === item.href;
+
   const content = (
     <>
-      <span className="flex items-center gap-2 font-semibold text-ink-900 group-hover:text-brand-600">
+      <span
+        className={cn(
+          "flex items-center gap-2 font-semibold group-hover:text-brand-600",
+          current ? "text-brand-600 underline decoration-2 underline-offset-4" : "text-ink-900",
+        )}
+      >
         {item.label}
         {item.external ? (
-          <ArrowRight className="h-3.5 w-3.5 -rotate-45 text-ink-400" />
+          <ArrowRight className="h-3.5 w-3.5 -rotate-45 text-ink-500" />
         ) : null}
       </span>
       {item.hint ? (
@@ -440,14 +492,12 @@ function MenuLink({
     </>
   );
 
-  const className = "group block px-4 py-3.5 transition-colors hover:bg-brand-50";
+  const className = "focus-inset group block px-4 py-3.5 transition-colors hover:bg-brand-50";
 
   if (item.external) {
     return (
       <a
         href={item.href}
-        target="_blank"
-        rel="noopener noreferrer"
         onClick={onNavigate}
         className={className}
       >
@@ -457,7 +507,12 @@ function MenuLink({
   }
 
   return (
-    <Link href={item.href} onClick={onNavigate} className={className}>
+    <Link
+      href={item.href}
+      onClick={onNavigate}
+      aria-current={current ? "page" : undefined}
+      className={className}
+    >
       {content}
     </Link>
   );
@@ -498,10 +553,9 @@ function MobileLocales({
   onNavigate: () => void;
 }) {
   const pathname = usePathname();
-  const hrefFor = (target: Locale) => {
-    const rest = pathname.replace(new RegExp(`^/${locale}`), "");
-    return `/${target}${rest}`;
-  };
+  const hrefFor = (target: Locale) => swapLocale(pathname, locale, target);
+  // Plain German is a variant of German, so German stays ticked there.
+  const current = locale === plainLocale ? defaultLocale : locale;
 
   return (
     <section className="mt-8">
@@ -509,29 +563,29 @@ function MobileLocales({
         {label}
       </h2>
       <ul className="mt-3 grid grid-cols-2 gap-2">
-        {locales.map((item) => (
+        {languageLocales.map((item) => (
           <li key={item}>
             <Link
               href={hrefFor(item)}
-              hrefLang={item}
-              lang={item}
+              hrefLang={htmlLang[item]}
+              lang={htmlLang[item]}
               onClick={onNavigate}
-              aria-current={item === locale ? "true" : undefined}
+              aria-current={item === current ? "true" : undefined}
               className={cn(
                 "flex min-h-12 items-center justify-between gap-2 rounded-2xl border px-3 py-3 text-sm font-medium",
-                item === locale
+                item === current
                   ? "border-brand-500 bg-brand-50 text-brand-600"
                   : "border-ink-200 text-ink-800",
               )}
             >
               <span className="min-w-0">
                 <span className="block truncate">{localeNames[item]}</span>
-                <span className="mt-0.5 block text-xs tracking-wide text-ink-400 uppercase">
+                <span className="mt-0.5 block text-xs tracking-wide text-ink-600 uppercase">
                   {item}
                   {machineTranslated.has(item) ? " · auto" : ""}
                 </span>
               </span>
-              {item === locale ? (
+              {item === current ? (
                 <Check className="h-4 w-4 shrink-0 text-brand-500" />
               ) : null}
             </Link>
@@ -555,6 +609,7 @@ function LocaleMenu({
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const id = useId();
 
   useEffect(() => {
@@ -564,7 +619,12 @@ function LocaleMenu({
       if (!wrapperRef.current?.contains(event.target as Node)) setOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      // Focus goes back to the button instead of getting lost (WCAG 2.4.3).
+      if (wrapperRef.current?.contains(document.activeElement)) {
+        buttonRef.current?.focus();
+      }
+      setOpen(false);
     };
 
     document.addEventListener("pointerdown", onPointerDown);
@@ -575,18 +635,25 @@ function LocaleMenu({
     };
   }, [open]);
 
-  const hrefFor = (target: Locale) => {
-    const rest = pathname.replace(new RegExp(`^/${locale}`), "");
-    return `/${target}${rest}`;
-  };
+  const hrefFor = (target: Locale) => swapLocale(pathname, locale, target);
+  // Plain German is a variant of German, so German stays ticked there.
+  const current = locale === plainLocale ? defaultLocale : locale;
 
   return (
-    <div ref={wrapperRef} className="relative">
+    <div
+      ref={wrapperRef}
+      className="relative"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setOpen(false);
+        }
+      }}
+    >
       <button
+        ref={buttonRef}
         type="button"
         aria-expanded={open}
         aria-controls={id}
-        aria-label={label}
         onClick={() => setOpen((value) => !value)}
         className={cn(
           "inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors sm:px-3",
@@ -596,7 +663,9 @@ function LocaleMenu({
         )}
       >
         <Globe className="h-4 w-4" />
-        <span className="uppercase">{locale}</span>
+        {/* Name reads "Sprache wählen: DE", so it contains the visible text. */}
+        <span className="sr-only">{label}: </span>
+        <span className="uppercase">{current}</span>
         <Chevron
           className={cn(
             "h-3.5 w-3.5 transition-transform duration-200",
@@ -607,32 +676,32 @@ function LocaleMenu({
 
       {open ? (
         <div id={id} className="absolute top-full right-0 z-50 w-64 pt-2">
-          <ul className="overflow-hidden rounded-2xl border border-ink-200 bg-white py-2 shadow-xl">
-            {locales.map((item) => (
+          <ul className="max-h-[min(70vh,32rem)] overflow-y-auto overscroll-contain rounded-2xl border border-ink-200 bg-white py-2 shadow-xl">
+            {languageLocales.map((item) => (
               <li key={item}>
                 <Link
                   href={hrefFor(item)}
-                  hrefLang={item}
-                  lang={item}
+                  hrefLang={htmlLang[item]}
+                  lang={htmlLang[item]}
                   onClick={() => setOpen(false)}
-                  aria-current={item === locale ? "true" : undefined}
-                  className="flex min-h-11 items-center justify-between gap-3 px-4 py-3 text-sm transition-colors hover:bg-brand-50"
+                  aria-current={item === current ? "true" : undefined}
+                  className="focus-inset flex min-h-11 items-center justify-between gap-3 px-4 py-3 text-sm transition-colors hover:bg-brand-50"
                 >
                   <span className="min-w-0">
                     <span
                       className={cn(
                         "block font-medium",
-                        item === locale ? "text-brand-600" : "text-ink-800",
+                        item === current ? "text-brand-600" : "text-ink-800",
                       )}
                     >
                       {localeNames[item]}
                     </span>
-                    <span className="mt-0.5 block text-xs tracking-wide text-ink-400 uppercase">
+                    <span className="mt-0.5 block text-xs tracking-wide text-ink-600 uppercase">
                       {item}
                       {machineTranslated.has(item) ? " · auto" : ""}
                     </span>
                   </span>
-                  {item === locale ? (
+                  {item === current ? (
                     <Check className="h-4 w-4 shrink-0 text-brand-500" />
                   ) : null}
                 </Link>
@@ -642,5 +711,59 @@ function LocaleMenu({
         </div>
       ) : null}
     </div>
+  );
+}
+
+/** Replaces the locale segment at the start of a path. */
+function swapLocale(pathname: string, from: Locale, to: Locale) {
+  const rest = pathname.startsWith(`/${from}`)
+    ? pathname.slice(from.length + 1)
+    : pathname;
+  return `/${to}${rest}`;
+}
+
+/**
+ * Switch between standard German and Einfache Sprache. Shown on German pages
+ * only, since plain German is a German variant.
+ */
+function PlainToggle({
+  locale,
+  solid,
+  labels,
+  className,
+}: {
+  locale: Locale;
+  solid: boolean;
+  labels: Dictionary["plain"];
+  className?: string;
+}) {
+  const pathname = usePathname();
+  if (locale !== defaultLocale && locale !== plainLocale) return null;
+
+  const plain = locale === plainLocale;
+  const target = plain ? defaultLocale : plainLocale;
+
+  return (
+    <Link
+      href={swapLocale(pathname, locale, target)}
+      title={plain ? labels.toStandard : labels.toPlain}
+      className={cn(
+        "min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-semibold whitespace-nowrap transition-colors",
+        solid
+          ? "border border-ink-200 bg-white/80 text-ink-700 hover:border-brand-500 hover:bg-brand-50 hover:text-brand-600"
+          : "border border-white/20 bg-white/10 text-white hover:bg-white/15",
+        className,
+      )}
+    >
+      <PlainText className="h-4 w-4 shrink-0" />
+      {/* Short word on phones, icon only next to the desktop nav. The full
+          label stays the accessible name and contains the short word. */}
+      <span aria-hidden="true" className="sm:hidden">
+        {plain ? labels.toStandardShort : labels.toPlainShort}
+      </span>
+      <span className="max-sm:sr-only lg:max-xl:sr-only">
+        {plain ? labels.toStandard : labels.toPlain}
+      </span>
+    </Link>
   );
 }

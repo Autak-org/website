@@ -32,7 +32,7 @@ export default async function ShopPage({ params }: LocaleParams) {
         title={copy.title}
         intro={copy.intro}
         image="/images/media/shop-cards.jpg"
-        imageAlt={copy.title}
+        imageAlt=""
         breadcrumbs={[
           { label: nav.home, href: routes.home(locale) },
           { label: nav.shop },

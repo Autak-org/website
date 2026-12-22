@@ -4,7 +4,18 @@ Mirrors `src/i18n/config.ts` — keep these in sync when adding a language.
 """
 
 SOURCE_LOCALES = ["de", "en"]
-TRANSLATED_LOCALES = ["fr", "nl", "es", "tr"]
+TRANSLATED_LOCALES = [
+    "ar", "da", "el", "es", "fi", "fr", "ha", "hi", "it", "ja", "ko", "ms",
+    "nl", "pl", "pt", "ru", "sv", "ta", "th", "tr", "uk", "zh", "zh-hk",
+]
+
+# Codes the Google Cloud Translation API expects, where they differ from ours.
+GOOGLE_CODES = {"zh": "zh-CN", "zh-hk": "zh-TW"}
+
+
+def field_suffix(locale: str) -> str:
+    """Frontmatter keys allow only letters, digits and `_`: `zh-hk` -> `zh_hk`."""
+    return locale.replace("-", "_")
 ALL_LOCALES = SOURCE_LOCALES + TRANSLATED_LOCALES
 
 

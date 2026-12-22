@@ -6,10 +6,13 @@ import { Reveal } from "@/components/ui/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { VideoGallery } from "@/components/ui/video";
 import { VoiceGrid } from "@/components/voice-grid";
+import { MeetingSignupForm } from "@/components/meeting-signup-form";
 import { ProjectCard } from "@/components/project-card";
 import { Calendar } from "@/components/icons";
 import { eventVideos, memberVoices } from "@/content/media";
 import { featuredProjects } from "@/content/projects";
+import { portraits } from "@/content/stories";
+import { StoryCard } from "@/components/story-card";
 import { localizeVideos, videoLabels } from "@/lib/videos";
 import { resolvePage, type LocaleParams } from "@/lib/page";
 import { getDictionary, isLocale } from "@/i18n";
@@ -37,7 +40,7 @@ export default async function MembersPage({ params }: LocaleParams) {
         title={copy.title}
         intro={copy.intro}
         image="/images/media/event-lasertag.jpg"
-        imageAlt={copy.title}
+        imageAlt=""
         breadcrumbs={[
           { label: nav.home, href: routes.home(locale) },
           { label: dictionary.audiences.members.name },
@@ -84,9 +87,7 @@ export default async function MembersPage({ params }: LocaleParams) {
                 </address>
                 <a
                   href="https://www.google.com/maps/search/?api=1&query=Autak%20e.V.%2C%20Ottostra%C3%9Fe%2051A%2C%2052070%20Aachen%2C%20Germany"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-block text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700"
+                  className="mt-2 inline-flex min-h-6 items-center text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700"
                 >
                   {dictionary.contact.directions}
                 </a>
@@ -96,9 +97,48 @@ export default async function MembersPage({ params }: LocaleParams) {
         </Frame>
       </Section>
 
-      <Section tone="muted" divide>
+      <Section id="einstieg" tone="muted" divide>
         <SectionHeader
-          eyebrow="01 / 04"
+          eyebrow="01 / 05"
+          title={copy.stepsTitle}
+          intro={copy.stepsIntro}
+        />
+
+        <div className="mt-12 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+          <ol className="grid gap-4">
+            {copy.steps.map((step, index) => (
+              <li
+                key={step.title}
+                className="flex gap-5 rounded-2xl border border-ink-200 bg-white p-5 sm:p-6"
+              >
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-600 text-base font-bold text-white"
+                >
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 className="text-lg font-bold text-ink-900">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1.5 leading-relaxed text-ink-600">
+                    {step.body}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <MeetingSignupForm
+            copy={copy}
+            requiredHint={dictionary.pages.application.requiredHint}
+          />
+        </div>
+      </Section>
+
+      <Section divide>
+        <SectionHeader
+          eyebrow="02 / 05"
           title={copy.videoTitle}
           intro={copy.videoIntro}
         />
@@ -110,20 +150,44 @@ export default async function MembersPage({ params }: LocaleParams) {
         </div>
       </Section>
 
-      <Section divide>
+      <Section tone="muted" divide>
         <SectionHeader
-          eyebrow="02 / 04"
+          eyebrow="03 / 05"
           title={copy.voicesTitle}
           intro={copy.voicesIntro}
         />
         <div className="mt-12">
           <VoiceGrid voices={memberVoices} locale={locale} />
         </div>
+
+        {portraits.length ? (
+          <div id="portraets" className="mt-16 scroll-mt-header">
+            <h3 className="text-2xl font-bold text-ink-900">
+              {pages.stories.portraitsTitle}
+            </h3>
+            <Rule className="mt-5" />
+            <p className="mt-5 max-w-3xl leading-relaxed text-ink-600">
+              {pages.stories.portraitsIntro}
+            </p>
+            <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {portraits.map((story) => (
+                <li key={story.slug}>
+                  <StoryCard
+                    story={story}
+                    locale={locale}
+                    dictionary={dictionary}
+                    headingLevel="h4"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </Section>
 
-      <Section tone="muted" divide>
+      <Section divide>
         <SectionHeader
-          eyebrow="03 / 04"
+          eyebrow="04 / 05"
           title={copy.projectsTitle}
           intro={copy.projectsIntro}
           actions={

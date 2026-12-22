@@ -1,6 +1,8 @@
 ---
 date: 2026-08-19
 category: event
+# Project this news belongs to (folder name in editorial/projects); the card links there:
+# project: wheelchair
 title_de: Titel auf Deutsch
 title_en: Title in English
 excerpt_de: Ein oder zwei Sätze auf Deutsch. Das erscheint auf der News-Seite.

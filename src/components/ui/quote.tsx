@@ -31,11 +31,11 @@ export function QuoteCard({
           tone === "dark" ? "text-white" : "text-ink-800",
         )}
       >
-        <span aria-hidden="true" className="mr-1 text-brand-500">
+        <span aria-hidden="true" className="mr-1 text-brand-600">
           &ldquo;
         </span>
         {testimonial.quote}
-        <span aria-hidden="true" className="ml-0.5 text-brand-500">
+        <span aria-hidden="true" className="ml-0.5 text-brand-600">
           &rdquo;
         </span>
       </blockquote>
