@@ -61,7 +61,7 @@ export const accessibilityStatement: Record<"de" | "en", readonly LegalBlock[]> 
     { type: "h2", text: "Feedback und Kontakt" },
     {
       type: "p",
-      text: "Sind Ihnen Mängel beim barrierefreien Zugang zu Inhalten dieser Website aufgefallen? Oder benötigen Sie Informationen in einer barrierefreien Form? Dann schreiben Sie uns: [info@autak.org](mailto:info@autak.org) oder nutzen Sie unser [Kontaktformular](/de/contact). Sie können uns auch anrufen: [+49 241 92133973](tel:+4924192133973). Wir antworten in der Regel innerhalb von zwei Wochen [bitte prüfen].",
+      text: "Sind Ihnen Mängel beim barrierefreien Zugang zu Inhalten dieser Website aufgefallen? Oder benötigen Sie Informationen in einer barrierefreien Form? Dann schreiben Sie uns: [info@autak.org](mailto:info@autak.org) oder nutzen Sie unser [Kontaktformular](/de/contact). Sie können uns auch anrufen: [+49 241 92133973](tel:+4924192133973). Wir antworten in der Regel innerhalb von zwei Wochen.",
     },
     { type: "h2", text: "Schlichtungsverfahren" },
     {
@@ -120,7 +120,7 @@ export const accessibilityStatement: Record<"de" | "en", readonly LegalBlock[]> 
     { type: "h2", text: "Feedback and contact" },
     {
       type: "p",
-      text: "Have you noticed any barriers to accessing the content of this website? Or do you need information in an accessible format? Then write to us at [info@autak.org](mailto:info@autak.org) or use our [contact form](/en/contact). You can also call us: [+49 241 92133973](tel:+4924192133973). We usually reply within two weeks [bitte prüfen].",
+      text: "Have you noticed any barriers to accessing the content of this website? Or do you need information in an accessible format? Then write to us at [info@autak.org](mailto:info@autak.org) or use our [contact form](/en/contact). You can also call us: [+49 241 92133973](tel:+4924192133973). We usually reply within two weeks.",
     },
     { type: "h2", text: "Conciliation procedure" },
     {
